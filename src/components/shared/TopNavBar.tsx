@@ -52,7 +52,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenPrescriptionModal })
   ];
 
   return (
-    <div className="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-xs">
+    <div className="no-print sticky top-0 z-40 bg-white border-b border-sky-100 shadow-xs">
       {/* Slim Dummy Testing Bar for instant 1-click Consumer / Admin / Developer testing */}
       <div className="bg-gradient-to-r from-slate-900 via-sky-950 to-teal-950 text-slate-200 px-4 sm:px-6 h-9 flex items-center justify-between text-xs">
         <div className="flex items-center gap-2 overflow-x-auto">

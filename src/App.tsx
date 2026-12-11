@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { motion, MotionConfig } from 'motion/react';
 import { LabProvider, useLabStore } from './store/labStore';
 import { TopNavBar } from './components/shared/TopNavBar';
 import { ToastHost } from './components/shared/ToastHost';
@@ -28,33 +28,30 @@ const AppShell: React.FC = () => {
       <TopNavBar onOpenPrescriptionModal={() => setRxModalOpen(true)} />
 
       <div className="flex-1">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={viewKey}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {activeRole === 'consumer' ? (
-              <>
-                {consumerTab === 'catalog' && (
-                  <ConsumerCatalogView
-                    onOpenPrescriptionModal={() => setRxModalOpen(true)}
-                    onJumpToTools={() => setConsumerTab('tools')}
-                  />
-                )}
-                {consumerTab === 'bookings' && <MyBookingsView />}
-                {consumerTab === 'vault' && <HealthVaultView />}
-                {consumerTab === 'tools' && (
-                  <HealthToolsView onOpenPrescriptionModal={() => setRxModalOpen(true)} />
-                )}
-              </>
-            ) : (
-              <StaffWorkspaceShell />
-            )}
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          key={viewKey}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {activeRole === 'consumer' ? (
+            <>
+              {consumerTab === 'catalog' && (
+                <ConsumerCatalogView
+                  onOpenPrescriptionModal={() => setRxModalOpen(true)}
+                  onJumpToTools={() => setConsumerTab('tools')}
+                />
+              )}
+              {consumerTab === 'bookings' && <MyBookingsView />}
+              {consumerTab === 'vault' && <HealthVaultView />}
+              {consumerTab === 'tools' && (
+                <HealthToolsView onOpenPrescriptionModal={() => setRxModalOpen(true)} />
+              )}
+            </>
+          ) : (
+            <StaffWorkspaceShell />
+          )}
+        </motion.div>
       </div>
 
       {activeRole === 'consumer' && (

@@ -224,14 +224,12 @@ export const CartCheckoutDrawer: React.FC = () => {
 
             {/* Body */}
             <div className="flex-1 overflow-y-auto p-6">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={step}
-                  initial={{ opacity: 0, x: 10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -10 }}
-                  transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                >
+              <motion.div
+                key={step}
+                initial={{ opacity: 0, x: 8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
+              >
                   {step === 'cart' && (
             <>
               {cart.length === 0 ? (
@@ -767,9 +765,8 @@ export const CartCheckoutDrawer: React.FC = () => {
               </div>
             </div>
           )}
-                </motion.div>
-              </AnimatePresence>
-        </div>
+              </motion.div>
+            </div>
 
         {/* Footer Actions */}
         {cart.length > 0 && step !== 'confirmed' && (

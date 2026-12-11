@@ -306,17 +306,13 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
     <div className="bg-[#f4f8fc]">
       {/* 1. Vibrant Clinical Blue & Teal Hero Banner with Ambient Light Drift */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#073763] via-[#0B5A8E] to-[#0D9488] text-white">
-        <motion.div
+        <div
           aria-hidden="true"
-          animate={{ x: [0, 26, 0], y: [0, -16, 0], scale: [1, 1.06, 1] }}
-          transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute -top-24 -right-16 w-96 h-96 rounded-full bg-amber-300/15 blur-3xl"
+          className="pointer-events-none absolute -top-24 -right-16 w-96 h-96 rounded-full bg-amber-300/15 blur-2xl"
         />
-        <motion.div
+        <div
           aria-hidden="true"
-          animate={{ x: [0, -20, 0], y: [0, 18, 0], scale: [1, 1.08, 1] }}
-          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-teal-300/20 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-teal-300/20 blur-2xl"
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14">
@@ -509,17 +505,13 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
       {/* Full-Width Color-Coded Clinical Trust Strip */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {trustCards.map((card, idx) => (
-            <motion.div
+          {trustCards.map((card) => (
+            <div
               key={card.title}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.35, delay: 0.16 + idx * 0.05, ease: EASE_OUT_EXPO }}
-              className={`group bg-gradient-to-br ${card.cardBg} border rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow flex items-center gap-3.5`}
+              className={`group bg-gradient-to-br ${card.cardBg} border rounded-2xl p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-3.5`}
             >
               <div
-                className={`w-11 h-11 rounded-xl bg-gradient-to-br ${card.iconBg} text-white flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-110`}
+                className={`w-11 h-11 rounded-xl bg-gradient-to-br ${card.iconBg} text-white flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105`}
               >
                 {card.icon}
               </div>
@@ -527,7 +519,7 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                 <p className={`text-base font-extrabold font-mono-data ${card.titleColor}`}>{card.title}</p>
                 <p className="text-xs text-slate-600">{card.desc}</p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </section>
@@ -659,14 +651,9 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
             const inCart = isInCart(pkg.id);
             const headerGrad = PACKAGE_GRADIENTS[idx % PACKAGE_GRADIENTS.length];
             return (
-              <motion.div
+              <div
                 key={pkg.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                whileHover={{ y: -5 }}
-                transition={{ duration: 0.32, delay: idx * 0.05, ease: EASE_OUT_EXPO }}
-                className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-sky-300 transition-shadow"
+                className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl hover:-translate-y-1 hover:border-sky-300 transition-all duration-200"
               >
                 <div>
                   {/* Optional Product Cover Photo */}
@@ -675,8 +662,10 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                       <img
                         src={pkg.imageUrl}
                         alt={pkg.name}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                       />
                     </div>
                   )}
@@ -740,17 +729,16 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                     >
                       {!pkg.available ? 'Unavailable' : inCart ? 'Go to Cart' : 'Add to Cart'}
                     </motion.button>
-                    <motion.button
-                      whileTap={{ scale: 0.96 }}
+                    <button
                       type="button"
                       onClick={() => setInspectPkg(pkg)}
-                      className="py-2.5 px-3 border border-slate-200 bg-white hover:border-sky-300 hover:bg-sky-50 rounded-xl text-xs font-semibold text-slate-700 cursor-pointer whitespace-nowrap transition-colors"
+                      className="py-2.5 px-3 border border-slate-200 bg-white hover:border-sky-300 hover:bg-sky-50 rounded-xl text-xs font-semibold text-slate-700 cursor-pointer whitespace-nowrap transition-colors active:scale-95"
                     >
                       Details
-                    </motion.button>
+                    </button>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -814,20 +802,15 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
             </button>
           </div>
         ) : (
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredTests.map((test) => {
               const discountPct = Math.round(((test.mrp - test.price) / test.mrp) * 100);
               const inCart = isInCart(test.id);
               const theme = getCategoryTheme(test.category);
               return (
-                <motion.div
-                  layout
+                <div
                   key={test.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-                  className={`group bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-lg transition-shadow ${theme.hoverBorder}`}
+                  className={`group bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-200 ${theme.hoverBorder}`}
                 >
                   {/* Subtle Top Color Spectrum Strip */}
                   <div className={`h-1.5 w-full bg-gradient-to-r ${theme.gradientBar}`} />
@@ -836,8 +819,10 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                       <img
                         src={test.imageUrl}
                         alt={test.name}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     </div>
                   )}
@@ -932,10 +917,10 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
-          </motion.div>
+          </div>
         )}
       </section>
 
@@ -966,15 +951,10 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                 border: 'border-amber-200/80',
                 badgeGrad: 'from-amber-500 to-orange-500',
               },
-            ].map((step, idx) => (
-              <motion.div
+            ].map((step) => (
+              <div
                 key={step.num}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.3, delay: idx * 0.07, ease: EASE_OUT_EXPO }}
-                className={`bg-white border ${step.border} rounded-2xl p-6 shadow-xs hover:shadow-md transition-shadow`}
+                className={`bg-white border ${step.border} rounded-2xl p-6 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200`}
               >
                 <div
                   className={`w-10 h-10 rounded-xl bg-gradient-to-br ${step.badgeGrad} text-white font-mono-data font-bold text-sm flex items-center justify-center shadow-xs`}
@@ -983,32 +963,30 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                 </div>
                 <h3 className="text-base font-bold text-slate-900 mt-4">{step.title}</h3>
                 <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{step.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.36, ease: EASE_OUT_EXPO }}
-            className="bg-white border border-sky-200 rounded-2xl p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
-          >
+          <div className="bg-white border border-sky-200 rounded-2xl p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-5 grid grid-cols-2 gap-4">
               <div className="group rounded-2xl overflow-hidden border border-sky-200 h-56 sm:h-64 lg:h-full">
                 <img
                   src="/src/assets/images/home_collection_phlebotomist_1797004044975.jpg"
                   alt="Certified Research Pathology, Siwan phlebotomist arriving for home sample collection"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
               <div className="group rounded-2xl overflow-hidden border border-teal-200 h-56 sm:h-64 lg:h-full">
                 <img
                   src="/src/assets/images/nabl_automated_lab_1797004046578.jpg"
                   alt="Automated clinical biochemistry and hematology sample racks"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
             </div>
@@ -1067,7 +1045,7 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                 <span>Support: <strong className="text-sky-900">{cms.supportEmail}</strong></span>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 

@@ -97,7 +97,6 @@ export const AdminCatalogManagerTab: React.FC = () => {
   const [newDesc, setNewDesc] = useState('');
   const [newType, setNewType] = useState<'percent' | 'flat'>('percent');
   const [newValue, setNewValue] = useState('10');
-  const [newMin, setNewMin] = useState('500');
 
   const filteredPackages = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -261,7 +260,7 @@ export const AdminCatalogManagerTab: React.FC = () => {
       description: newDesc.trim() || 'Promotional lab discount',
       discountType: newType,
       value: Math.max(1, Number(newValue) || 10),
-      minOrder: Math.max(0, Number(newMin) || 0),
+      minOrder: 500,
       active: true,
     };
     upsertCoupon(c);

@@ -30,7 +30,7 @@ async function startServer() {
   app.use(express.json({ limit: '2mb' }));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'swasthpath-diagnostics' });
+    res.json({ ok: true, service: 'research-pathology-siwan' });
   });
 
   app.post('/api/health-assistant', async (req, res) => {
@@ -151,7 +151,7 @@ Keep total length under 190 words. Never diagnose diseases or prescribe medicine
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`SwasthPath Diagnostics server running on port ${PORT}`);
+    console.log(`Research Pathology, Siwan server running on port ${PORT}`);
   });
 }
 
