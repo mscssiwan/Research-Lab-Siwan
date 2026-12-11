@@ -126,7 +126,7 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
   const [showComparison, setShowComparison] = useState(false);
   const [inspectTest, setInspectTest] = useState<LabTest | null>(null);
   const [inspectPkg, setInspectPkg] = useState<HealthPackage | null>(null);
-  const [pincodeInput, setPincodeInput] = useState('110016');
+  const [pincodeInput, setPincodeInput] = useState('841226');
   const [pincodeResult, setPincodeResult] = useState<'idle' | 'available' | 'unavailable'>('idle');
 
   const categories = [
@@ -487,7 +487,7 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
               <div className="group h-64 sm:h-80 lg:h-full rounded-2xl overflow-hidden border border-white/25 bg-sky-900 relative shadow-2xl">
                 <img
                   src="/src/assets/images/hero_pathology_lab_1797004045660.jpg"
-                  alt="SwasthPath Diagnostics NABL accredited clinical pathology laboratory"
+                  alt="Research Pathology, Siwan NABL accredited clinical pathology laboratory"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
@@ -974,7 +974,7 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
               <div className="group rounded-2xl overflow-hidden border border-sky-200 h-56 sm:h-64 lg:h-full">
                 <img
                   src="/src/assets/images/home_collection_phlebotomist_1797004044975.jpg"
-                  alt="Certified SwasthPath phlebotomist arriving for home sample collection"
+                  alt="Certified Research Pathology, Siwan phlebotomist arriving for home sample collection"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />

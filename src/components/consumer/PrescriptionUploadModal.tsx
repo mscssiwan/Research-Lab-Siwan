@@ -12,7 +12,7 @@ export const PrescriptionUploadModal: React.FC<PrescriptionUploadModalProps> = (
   const { submitPrescription, currentUser, pushToast } = useLabStore();
   const [patientName, setPatientName] = useState(currentUser?.name ?? '');
   const [phone, setPhone] = useState(currentUser?.phone ?? '+91 98765 43210');
-  const [pincode, setPincode] = useState('110016');
+  const [pincode, setPincode] = useState('841226');
   const [notes, setNotes] = useState('');
   const [fileName, setFileName] = useState('');
   const [fileDataUrl, setFileDataUrl] = useState<string | undefined>(undefined);
@@ -39,7 +39,7 @@ export const PrescriptionUploadModal: React.FC<PrescriptionUploadModalProps> = (
     submitPrescription({
       patientName: patientName.trim(),
       phone: phone.trim(),
-      pincode: pincode.trim() || '110016',
+      pincode: pincode.trim() || '841226',
       notes: notes.trim() || 'Please book tests prescribed in attached slip.',
       fileName: fileName || 'doctor_prescription_upload.jpg',
       fileDataUrl,

@@ -412,7 +412,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({ book
                     <span>15-Min Pathologist / GP Report Review Call</span>
                   </h3>
                   <p className="text-xs text-slate-600 mt-1">
-                    Discuss your abnormal markers and optimal ranges directly with a SwasthPath physician.
+                    Discuss your abnormal markers and optimal ranges directly with a {cms.labName} physician.
                   </p>
                 </div>
 

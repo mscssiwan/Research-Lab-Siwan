@@ -54,8 +54,8 @@ export const CartCheckoutDrawer: React.FC = () => {
   const [collectionMode, setCollectionMode] = useState<CollectionMode>('Home Collection');
   const [collectionDate, setCollectionDate] = useState('2026-12-12');
   const [collectionSlot, setCollectionSlot] = useState('06:30 AM - 08:00 AM');
-  const [address, setAddress] = useState('Flat 402, Gulmohar Residency, Green Park, New Delhi');
-  const [pincode, setPincode] = useState('110016');
+  const [address, setAddress] = useState('Rajendra Path, Near Babuniya More, Siwan, Bihar');
+  const [pincode, setPincode] = useState('841226');
 
   // Payment form
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('UPI');

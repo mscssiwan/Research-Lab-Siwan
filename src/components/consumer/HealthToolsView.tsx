@@ -88,7 +88,7 @@ export const HealthToolsView: React.FC<HealthToolsViewProps> = ({ onOpenPrescrip
   const [messages, setMessages] = useState<Array<{ role: 'user' | 'assistant'; text: string }>>([
     {
       role: 'assistant',
-      text: 'Ask me what any blood test measures, fasting preparation, or which SwasthPath checkup matches your health goals.',
+      text: 'Ask me what any blood test measures, fasting preparation, or which Research Pathology, Siwan checkup matches your health goals.',
     },
   ]);
 
