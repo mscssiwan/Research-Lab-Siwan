@@ -20,11 +20,11 @@ import {
 import { useLabStore } from '../../store/labStore';
 import {
   AdminBookingsTab,
-  AdminLimitedCatalogTab,
   AdminOverviewTab,
   AdminPrescriptionsTab,
   AdminReportsUploadTab,
 } from '../admin/AdminOperationsTabs';
+import { AdminCatalogManagerTab } from '../admin/AdminCatalogManagerTab';
 import { AdminFinanceTab, buildFinanceRows } from '../admin/AdminFinanceTab';
 import {
   DeveloperAnalyticsAndLogsTab,
@@ -167,7 +167,7 @@ export const StaffWorkspaceShell: React.FC = () => {
     { id: 'bookings', label: 'Bookings & Samples', icon: <ClipboardList className="w-4 h-4" /> },
     { id: 'prescriptions', label: 'Prescription Requests', icon: <FileUp className="w-4 h-4" /> },
     { id: 'reports', label: 'Report Entry & Upload', icon: <FileSpreadsheet className="w-4 h-4" /> },
-    { id: 'availability', label: 'Availability & Coupons', icon: <Tags className="w-4 h-4" /> },
+    { id: 'availability', label: 'Products & Coupons', icon: <Tags className="w-4 h-4" /> },
     ...(isDeveloper
       ? [
           { id: 'master-crud', label: 'Master Tests & Packages', icon: <Database className="w-4 h-4" />, devOnly: true },
@@ -280,7 +280,7 @@ export const StaffWorkspaceShell: React.FC = () => {
           {activeTab === 'bookings' && <AdminBookingsTab />}
           {activeTab === 'prescriptions' && <AdminPrescriptionsTab />}
           {activeTab === 'reports' && <AdminReportsUploadTab />}
-          {activeTab === 'availability' && <AdminLimitedCatalogTab isDeveloper={isDeveloper} />}
+          {activeTab === 'availability' && <AdminCatalogManagerTab />}
           {isDeveloper && activeTab === 'master-crud' && <DeveloperMasterCatalogTab />}
           {isDeveloper && activeTab === 'users' && <DeveloperUsersTab />}
           {isDeveloper && activeTab === 'cms-payment' && <DeveloperCmsAndPaymentTab />}

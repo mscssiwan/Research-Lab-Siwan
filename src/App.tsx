@@ -64,7 +64,7 @@ const AppShell: React.FC = () => {
               <p className="text-base font-extrabold text-white tracking-tight">{cms.labName}</p>
               <p className="mt-1 text-sky-100/80">{cms.labAddress}</p>
               <p className="mt-1 font-mono-data text-teal-300">
-                24x7 Helpline: {cms.helplinePhone} · {cms.supportEmail}
+                {cms.contactPerson ? `${cms.contactPerson} · ` : ''}Mobile: {cms.helplinePhone} · {cms.supportEmail}
               </p>
             </div>
 

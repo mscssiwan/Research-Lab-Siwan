@@ -5,7 +5,6 @@ import {
   FileCheck2,
   IndianRupee,
   Search,
-  Lock,
   Plus,
   CheckCircle2,
   FileText,
@@ -20,7 +19,6 @@ import { buildFinanceRows } from './AdminFinanceTab';
 import type {
   Booking,
   BookingStatus,
-  Coupon,
   LabReport,
   ParameterResultValue,
   PrescriptionRequest,
@@ -789,162 +787,6 @@ export const AdminReportsUploadTab: React.FC = () => {
       )}
 
       <PrintableReportModal booking={previewBooking} onClose={() => setPreviewBooking(null)} />
-    </div>
-  );
-};
-
-export const AdminLimitedCatalogTab: React.FC<{ isDeveloper: boolean }> = ({ isDeveloper }) => {
-  const { tests, packages, coupons, toggleTestAvailability, togglePackageAvailability, upsertCoupon, toggleCoupon } =
-    useLabStore();
-  const [newCode, setNewCode] = useState('');
-  const [newDesc, setNewDesc] = useState('');
-  const [newType, setNewType] = useState<'percent' | 'flat'>('percent');
-  const [newValue, setNewValue] = useState('10');
-  const [newMin, setNewMin] = useState('500');
-
-  const handleAddCoupon = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newCode.trim()) return;
-    const c: Coupon = {
-      code: newCode.trim().toUpperCase(),
-      description: newDesc.trim() || 'Promotional lab discount',
-      discountType: newType,
-      value: Math.max(1, Number(newValue) || 10),
-      minOrder: Math.max(0, Number(newMin) || 0),
-      active: true,
-    };
-    upsertCoupon(c);
-    setNewCode('');
-    setNewDesc('');
-  };
-
-  return (
-    <div className="space-y-6">
-      {!isDeveloper && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3 text-xs text-amber-900">
-          <Lock className="w-4 h-4 shrink-0 mt-0.5" />
-          <div>
-            <p className="font-bold">Admin Permission Scope</p>
-            <p className="mt-0.5">
-              Admins can toggle test/package availability and manage discount coupons. Creating/deleting master tests,
-              changing reference ranges, or editing payment gateway keys requires Developer access.
-            </p>
-          </div>
-        </div>
-      )}
-
-      {/* Availability Toggle Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-200 bg-slate-50">
-          <h3 className="text-sm font-bold text-slate-900">Test & Package Availability Status</h3>
-        </div>
-        <div className="divide-y divide-slate-100 text-xs">
-          {packages.map((pkg) => (
-            <div key={pkg.id} className="px-5 py-3 flex items-center justify-between gap-3">
-              <div>
-                <p className="font-semibold text-slate-900">{pkg.name}</p>
-                <p className="text-slate-500">Package · ₹{pkg.price}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => togglePackageAvailability(pkg.id)}
-                className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer ${
-                  pkg.available ? 'bg-teal-50 text-teal-800 border border-teal-200' : 'bg-rose-50 text-rose-800 border border-rose-200'
-                }`}
-              >
-                {pkg.available ? 'In Stock' : 'Temporarily Unavailable'}
-              </button>
-            </div>
-          ))}
-          {tests.map((test) => (
-            <div key={test.id} className="px-5 py-3 flex items-center justify-between gap-3">
-              <div>
-                <p className="font-semibold text-slate-900">{test.name}</p>
-                <p className="text-slate-500">
-                  <span className="font-mono-data">{test.code}</span> · {test.category} · ₹{test.price}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => toggleTestAvailability(test.id)}
-                className={`px-3 py-1.5 rounded-lg font-semibold cursor-pointer ${
-                  test.available ? 'bg-teal-50 text-teal-800 border border-teal-200' : 'bg-rose-50 text-rose-800 border border-rose-200'
-                }`}
-              >
-                {test.available ? 'In Stock' : 'Temporarily Unavailable'}
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Coupons Management */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
-        <h3 className="text-sm font-bold text-slate-900">Discount Coupons</h3>
-        <form onSubmit={handleAddCoupon} className="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs">
-          <input
-            type="text"
-            value={newCode}
-            onChange={(e) => setNewCode(e.target.value.toUpperCase())}
-            placeholder="CODE (e.g. CARE10)"
-            className="px-3 py-2 border border-slate-300 rounded-lg font-mono-data uppercase"
-            required
-          />
-          <input
-            type="text"
-            value={newDesc}
-            onChange={(e) => setNewDesc(e.target.value)}
-            placeholder="Description"
-            className="px-3 py-2 border border-slate-300 rounded-lg sm:col-span-2"
-          />
-          <div className="flex gap-1.5">
-            <select
-              value={newType}
-              onChange={(e) => setNewType(e.target.value as 'percent' | 'flat')}
-              className="px-2 py-2 border border-slate-300 rounded-lg bg-white"
-            >
-              <option value="percent">%</option>
-              <option value="flat">₹</option>
-            </select>
-            <input
-              type="number"
-              value={newValue}
-              onChange={(e) => setNewValue(e.target.value)}
-              className="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-mono-data"
-            />
-          </div>
-          <button
-            type="submit"
-            className="px-4 py-2 bg-sky-800 hover:bg-sky-900 text-white font-semibold rounded-lg cursor-pointer"
-          >
-            Add Coupon
-          </button>
-        </form>
-
-        <div className="divide-y divide-slate-100 text-xs">
-          {coupons.map((c) => (
-            <div key={c.code} className="py-2.5 flex items-center justify-between gap-3">
-              <div>
-                <p className="font-mono-data font-bold text-slate-900">
-                  {c.code} · {c.discountType === 'percent' ? `${c.value}% OFF` : `₹${c.value} OFF`}
-                </p>
-                <p className="text-slate-500">
-                  {c.description} (Min order ₹{c.minOrder})
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => toggleCoupon(c.code)}
-                className={`px-3 py-1 rounded-lg font-semibold cursor-pointer ${
-                  c.active ? 'bg-teal-50 text-teal-800 border border-teal-200' : 'bg-slate-100 text-slate-500'
-                }`}
-              >
-                {c.active ? 'Active' : 'Paused'}
-              </button>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
   );
 };

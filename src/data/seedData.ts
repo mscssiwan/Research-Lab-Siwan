@@ -448,7 +448,7 @@ export const SEED_BIOMARKER_HISTORY: BiomarkerHistorySeries[] = [
 
 export const SEED_PHLEBOTOMISTS: Phlebotomist[] = [
   { id: 'phleb-1', name: 'Ramesh Verma', phone: '+91 98112 34011', zone: 'Siwan Town & Station Road', active: true },
-  { id: 'phleb-2', name: 'Sunita Kumari', phone: '+91 98204 55190', zone: 'Babuniya More & Hospital Road', active: true },
+  { id: 'phleb-2', name: 'Sunita Kumari', phone: '+91 98204 55190', zone: 'Siswan Dhala & Babuniya More', active: true },
   { id: 'phleb-3', name: 'Vikram Tiwari', phone: '+91 99001 78234', zone: 'Maharajganj & Pachrukhi', active: true },
   { id: 'phleb-4', name: 'Pooja Deshmukh', phone: '+91 97118 44210', zone: 'Mairwa & Ziradei', active: true },
 ];
@@ -962,9 +962,10 @@ export const SEED_CMS: CmsConfig = {
   labName: 'Research Pathology, Siwan',
   tagline: 'NABL & CAP Accredited National Reference Laboratory',
   accreditationText: 'NABL ISO 15189 Accredited · CAP Certified · MD Pathologist Verified',
-  helplinePhone: '1800-212-8899',
+  helplinePhone: '+91 91231 87500',
+  contactPerson: 'Mr. MD Gulam Shabir',
   supportEmail: 'care@researchpathologysiwan.in',
-  labAddress: 'Hospital Road, Near Sadar Hospital, Siwan, Bihar - 841226',
+  labAddress: 'Siswan Dhala, Siwan, Bihar - 841226',
   heroTitle: 'Precision Pathology for Preventive & Longevity Care',
   heroSubtitle:
     'NABL-accredited blood diagnostics, 90-minute cold-chain home collection, and painless micro-kits—paired with optimal-range biomarker tracking and MD-verified digital reports.',

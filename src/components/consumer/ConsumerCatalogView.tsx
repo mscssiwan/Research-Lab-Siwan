@@ -146,6 +146,7 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
   const filteredTests = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return tests.filter((t) => {
+      if (!t.available) return false;
       const catMatch = selectedCategory === 'All' || t.category === selectedCategory;
       if (!catMatch) return false;
       if (!q) return true;
@@ -162,8 +163,9 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
 
   const filteredPackages = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return packages;
-    return packages.filter(
+    const published = packages.filter((p) => p.available);
+    if (!q) return published;
+    return published.filter(
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.subtitle.toLowerCase().includes(q) ||
@@ -178,8 +180,9 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
     const matchedTests = tests
       .filter(
         (t) =>
-          t.name.toLowerCase().includes(q) ||
-          t.symptomsKeywords.some((k) => k.toLowerCase().includes(q))
+          t.available &&
+          (t.name.toLowerCase().includes(q) ||
+            t.symptomsKeywords.some((k) => k.toLowerCase().includes(q)))
       )
       .slice(0, 4)
       .map((t) => ({
@@ -192,7 +195,7 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
       }));
 
     const matchedPkgs = packages
-      .filter((p) => p.name.toLowerCase().includes(q) || p.subtitle.toLowerCase().includes(q))
+      .filter((p) => p.available && (p.name.toLowerCase().includes(q) || p.subtitle.toLowerCase().includes(q)))
       .slice(0, 2)
       .map((p) => ({
         type: 'package' as const,
@@ -666,6 +669,17 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                 className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-sky-300 transition-shadow"
               >
                 <div>
+                  {/* Optional Product Cover Photo */}
+                  {pkg.imageUrl && (
+                    <div className="h-36 w-full overflow-hidden border-b border-slate-100">
+                      <img
+                        src={pkg.imageUrl}
+                        alt={pkg.name}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                      />
+                    </div>
+                  )}
                   {/* Rich Colored Package Header Band */}
                   <div className={`bg-gradient-to-r ${headerGrad} p-5 text-white`}>
                     <div className="flex items-center justify-between gap-2 text-[11px] text-white/90 font-medium">
@@ -817,6 +831,16 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                 >
                   {/* Subtle Top Color Spectrum Strip */}
                   <div className={`h-1.5 w-full bg-gradient-to-r ${theme.gradientBar}`} />
+                  {test.imageUrl && (
+                    <div className="h-36 w-full overflow-hidden border-b border-slate-100">
+                      <img
+                        src={test.imageUrl}
+                        alt={test.name}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
 
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
@@ -1039,7 +1063,7 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                   <ShieldCheck className="w-4 h-4 text-teal-600" />
                   Barcoded Cold-Chain Transit
                 </span>
-                <span>Helpline: <strong className="font-mono-data text-sky-900">{cms.helplinePhone}</strong></span>
+                <span>Mobile: <strong className="font-mono-data text-sky-900">{cms.helplinePhone}</strong>{cms.contactPerson ? ` (${cms.contactPerson})` : ''}</span>
                 <span>Support: <strong className="text-sky-900">{cms.supportEmail}</strong></span>
               </div>
             </div>
@@ -1080,6 +1104,16 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                 </button>
               </div>
               <div className="p-6 overflow-y-auto space-y-4">
+                {inspectTest.imageUrl && (
+                  <div className="rounded-xl overflow-hidden border border-sky-200 h-44">
+                    <img
+                      src={inspectTest.imageUrl}
+                      alt={inspectTest.name}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
                 <p className="text-sm text-slate-600 leading-relaxed">{inspectTest.description}</p>
                 <div className="grid grid-cols-3 gap-3 bg-sky-50/70 border border-sky-200 rounded-xl p-3.5 text-xs">
                   <div>
@@ -1169,7 +1203,7 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
               <div className="p-6 overflow-y-auto space-y-4">
                 <div className="rounded-xl overflow-hidden border border-sky-200 h-40">
                   <img
-                    src="/src/assets/images/swasthfit_health_package_1797004045571.jpg"
+                    src={inspectPkg.imageUrl || '/src/assets/images/swasthfit_health_package_1797004045571.jpg'}
                     alt={inspectPkg.name}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"

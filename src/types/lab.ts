@@ -45,6 +45,7 @@ export interface LabTest {
   mrp: number;
   price: number;
   available: boolean;
+  imageUrl?: string;
   parameters: TestParameter[];
 }
 
@@ -61,6 +62,7 @@ export interface HealthPackage {
   mrp: number;
   price: number;
   available: boolean;
+  imageUrl?: string;
   highlights: string[];
 }
 
@@ -264,6 +266,7 @@ export interface CmsConfig {
   tagline: string;
   accreditationText: string;
   helplinePhone: string;
+  contactPerson?: string;
   supportEmail: string;
   labAddress: string;
   heroTitle: string;

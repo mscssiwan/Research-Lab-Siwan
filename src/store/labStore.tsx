@@ -35,7 +35,7 @@ import type {
   WhatsAppDispatchLog,
 } from '../types/lab';
 
-const STORAGE_KEY = 'swasthpath_lab_state_v6';
+const STORAGE_KEY = 'swasthpath_lab_state_v8';
 
 interface PersistedState {
   tests: LabTest[];
@@ -838,7 +838,11 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ),
       };
     });
-    pushToast({ type: 'success', title: `Saved test: ${test.name}` });
+    pushToast({
+      type: 'success',
+      title: `${test.available ? 'Published test' : 'Saved test (Paused)'}: ${test.name}`,
+      description: test.available ? 'Now live on storefront catalog.' : 'Hidden from storefront until published.',
+    });
   };
 
   const deleteTest = (testId: string) => {
@@ -876,7 +880,11 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ),
       };
     });
-    pushToast({ type: 'success', title: `Saved package: ${pkg.name}` });
+    pushToast({
+      type: 'success',
+      title: `${pkg.available ? 'Published package' : 'Saved package (Paused)'}: ${pkg.name}`,
+      description: pkg.available ? 'Now live on storefront catalog.' : 'Hidden from storefront until published.',
+    });
   };
 
   const deletePackage = (packageId: string) => {

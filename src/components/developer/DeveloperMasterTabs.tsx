@@ -544,12 +544,30 @@ export const DeveloperCmsAndPaymentTab: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Helpline Phone</label>
+            <label className="block font-semibold text-slate-700 mb-1">Mobile / Helpline Phone</label>
             <input
               type="text"
               value={cmsDraft.helplinePhone}
               onChange={(e) => setCmsDraft({ ...cmsDraft, helplinePhone: e.target.value })}
               className="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono-data"
+            />
+          </div>
+          <div>
+            <label className="block font-semibold text-slate-700 mb-1">Contact Person / Director</label>
+            <input
+              type="text"
+              value={cmsDraft.contactPerson ?? ''}
+              onChange={(e) => setCmsDraft({ ...cmsDraft, contactPerson: e.target.value })}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+            />
+          </div>
+          <div>
+            <label className="block font-semibold text-slate-700 mb-1">Lab Address</label>
+            <input
+              type="text"
+              value={cmsDraft.labAddress}
+              onChange={(e) => setCmsDraft({ ...cmsDraft, labAddress: e.target.value })}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg"
             />
           </div>
           <div className="sm:col-span-2">
