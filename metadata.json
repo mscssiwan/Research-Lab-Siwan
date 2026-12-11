@@ -1,0 +1,6 @@
+{
+  "name": "SwasthPath Diagnostics",
+  "description": "NABL-accredited pathology and diagnostic laboratory platform with home sample collection, digital lab reports, health calculators, AI test assistant, and role-based Admin & Developer consoles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
