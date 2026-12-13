@@ -380,7 +380,7 @@ export const AdminPrescriptionsTab: React.FC = () => {
         age: 35,
         gender: 'Male',
         phone: convertingRx.phone,
-        email: 'patient@swasthpath.in',
+        email: 'researchlabdiagnosticcentre@gmail.com',
         referringDoctor: 'Via Prescription Upload',
       },
       items: chosenTests.map((t) => ({

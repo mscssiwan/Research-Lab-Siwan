@@ -484,9 +484,9 @@ export const SEED_USERS: UserAccount[] = [
   },
   {
     id: 'user-admin-1',
-    name: 'Dr. Kavita Mehta (Lab Manager)',
-    email: 'admin@swasthpath.in',
-    phone: '+91 98100 22001',
+    name: 'Mohammad Golam Sabir',
+    email: 'researchlabdiagnosticcentre@gmail.com',
+    phone: '9123187500',
     role: 'admin',
     status: 'Active',
     passwordHint: 'admin@2026',
@@ -495,9 +495,9 @@ export const SEED_USERS: UserAccount[] = [
   },
   {
     id: 'user-dev-1',
-    name: 'Arjun Malhotra (Principal Systems Architect)',
-    email: 'dev@swasthpath.in',
-    phone: '+91 98100 99000',
+    name: 'Mohammad Golam Sabir',
+    email: 'researchlabdiagnosticcentre@gmail.com',
+    phone: '9123187500',
     role: 'developer',
     status: 'Active',
     passwordHint: 'dev#master2026',
@@ -989,7 +989,7 @@ export const SEED_AUDIT_LOGS: AuditLog[] = [
   {
     id: 'LOG-1001',
     timestamp: '2026-12-09T14:20:00Z',
-    actorName: 'Dr. Kavita Mehta (Lab Manager)',
+    actorName: 'Mohammad Golam Sabir',
     actorRole: 'admin',
     action: 'REPORT_PUBLISHED',
     target: 'SP-2026-8410',
@@ -998,7 +998,7 @@ export const SEED_AUDIT_LOGS: AuditLog[] = [
   {
     id: 'LOG-1002',
     timestamp: '2026-12-10T18:10:00Z',
-    actorName: 'Dr. Kavita Mehta (Lab Manager)',
+    actorName: 'Mohammad Golam Sabir',
     actorRole: 'admin',
     action: 'REPORT_PUBLISHED',
     target: 'SP-2026-8455',
@@ -1007,7 +1007,7 @@ export const SEED_AUDIT_LOGS: AuditLog[] = [
   {
     id: 'LOG-1003',
     timestamp: '2026-12-11T05:30:00Z',
-    actorName: 'Arjun Malhotra (Principal Systems Architect)',
+    actorName: 'Mohammad Golam Sabir',
     actorRole: 'developer',
     action: 'CMS_PINCODE_UPDATE',
     target: 'Serviceability Config',

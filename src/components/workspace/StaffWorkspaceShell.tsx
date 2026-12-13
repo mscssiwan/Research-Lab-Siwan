@@ -108,7 +108,7 @@ export const StaffWorkspaceShell: React.FC = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder={isDeveloper ? 'dev@swasthpath.in' : 'admin@swasthpath.in'}
+                placeholder={cms.supportEmail || 'researchlabdiagnosticcentre@gmail.com'}
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-700"
                 required
               />
@@ -138,10 +138,16 @@ export const StaffWorkspaceShell: React.FC = () => {
 
             {sampleStaff && (
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 text-xs">
-                <div className="min-w-0">
-                  <p className="font-semibold text-slate-700 truncate">{sampleStaff.name}</p>
-                  <p className="font-mono-data text-[11px] text-slate-500 truncate">
-                    {sampleStaff.email} · {sampleStaff.passwordHint}
+                <div className="min-w-0 space-y-0.5">
+                  <p className="font-semibold text-slate-800 truncate">{sampleStaff.name}</p>
+                  <p className="font-mono-data text-[11px] text-slate-600 truncate">
+                    Mobile: {sampleStaff.phone}
+                  </p>
+                  <p className="text-[11px] text-slate-600 truncate">
+                    Mail: {sampleStaff.email}
+                  </p>
+                  <p className="font-mono-data text-[10px] text-slate-400 truncate">
+                    Passcode: {sampleStaff.passwordHint}
                   </p>
                 </div>
                 <button
@@ -246,9 +252,10 @@ export const StaffWorkspaceShell: React.FC = () => {
         </div>
 
         <div className="hidden lg:block p-4 border-t border-slate-100 text-xs space-y-2.5">
-          <div>
+          <div className="space-y-0.5">
             <p className="font-semibold text-slate-900 truncate">{currentUser.name}</p>
-            <p className="text-slate-500 truncate">{currentUser.email}</p>
+            <p className="font-mono-data text-slate-500 truncate">Mobile: {currentUser.phone}</p>
+            <p className="text-slate-500 truncate">Mail: {currentUser.email}</p>
           </div>
           <div className="flex items-center justify-between gap-2 pt-1">
             <button

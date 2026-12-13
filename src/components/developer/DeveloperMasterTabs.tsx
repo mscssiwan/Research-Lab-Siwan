@@ -403,7 +403,7 @@ export const DeveloperUsersTab: React.FC = () => {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin2@swasthpath.in"
+            placeholder="researchlabdiagnosticcentre@gmail.com"
             className="px-3 py-2 border border-slate-300 rounded-lg"
             required
           />
@@ -444,9 +444,10 @@ export const DeveloperUsersTab: React.FC = () => {
                   {u.name}{' '}
                   <span className="font-mono-data text-sky-800 uppercase ml-1">[{u.role}]</span>
                 </p>
-                <p className="text-slate-500 font-mono-data mt-0.5">
-                  {u.email} · {u.phone}
-                </p>
+                <div className="text-slate-500 font-mono-data mt-1 space-y-0.5">
+                  <p>Mobile: {u.phone}</p>
+                  <p>Mail: {u.email}</p>
+                </div>
               </div>
 
               {u.role === 'admin' && (

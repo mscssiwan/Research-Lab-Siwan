@@ -78,6 +78,29 @@ const storageAdapter = {
       if (!raw) return getDefaultPersistedState();
       const parsed = JSON.parse(raw) as Partial<PersistedState>;
       const defaults = getDefaultPersistedState();
+      const rawUsers = parsed.users?.length ? parsed.users : defaults.users;
+      const migratedUsers = rawUsers.map((u) => {
+        if (
+          u.id === 'user-admin-1' ||
+          u.id === 'user-dev-1' ||
+          u.email.endsWith('@swasthpath.in') ||
+          u.name.includes('Kavita Mehta') ||
+          u.name.includes('Arjun Malhotra')
+        ) {
+          return {
+            ...u,
+            name: defaults.cms.contactPerson || 'Mohammad Golam Sabir',
+            email: defaults.cms.supportEmail,
+            phone: defaults.cms.helplinePhone,
+          };
+        }
+        return u;
+      });
+      const migratedAuditLogs = (parsed.auditLogs ?? defaults.auditLogs).map((log) =>
+        log.actorName.includes('Kavita Mehta') || log.actorName.includes('Arjun Malhotra')
+          ? { ...log, actorName: defaults.cms.contactPerson || 'Mohammad Golam Sabir' }
+          : log
+      );
       return {
         tests: parsed.tests?.length ? parsed.tests : defaults.tests,
         packages: parsed.packages?.length ? parsed.packages : defaults.packages,
@@ -85,12 +108,12 @@ const storageAdapter = {
         prescriptions: parsed.prescriptions ?? defaults.prescriptions,
         coupons: parsed.coupons ?? defaults.coupons,
         phlebotomists: parsed.phlebotomists?.length ? parsed.phlebotomists : defaults.phlebotomists,
-        users: parsed.users?.length ? parsed.users : defaults.users,
+        users: migratedUsers,
         familyMembers: parsed.familyMembers?.length ? parsed.familyMembers : defaults.familyMembers,
         biomarkerHistory: parsed.biomarkerHistory?.length ? parsed.biomarkerHistory : defaults.biomarkerHistory,
         cms: parsed.cms ? { ...defaults.cms, ...parsed.cms } : defaults.cms,
         paymentConfig: parsed.paymentConfig ? { ...defaults.paymentConfig, ...parsed.paymentConfig } : defaults.paymentConfig,
-        auditLogs: parsed.auditLogs ?? defaults.auditLogs,
+        auditLogs: migratedAuditLogs,
         whatsappLogs: parsed.whatsappLogs ?? [],
       };
     } catch {
