@@ -20,6 +20,7 @@ import {
   Thermometer,
   Zap,
   TrendingUp,
+  QrCode,
 } from 'lucide-react';
 import { useLabStore } from '../../store/labStore';
 import type { HealthPackage, LabTest } from '../../types/lab';
@@ -27,6 +28,7 @@ import type { HealthPackage, LabTest } from '../../types/lab';
 interface ConsumerCatalogViewProps {
   onOpenPrescriptionModal: () => void;
   onJumpToTools: () => void;
+  onOpenQrModal: () => void;
 }
 
 interface CategoryTheme {
@@ -118,6 +120,7 @@ const PACKAGE_GRADIENTS = [
 export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
   onOpenPrescriptionModal,
   onJumpToTools,
+  onOpenQrModal,
 }) => {
   const { tests, packages, cart, addToCart, setIsCartOpen, cms, pushToast } = useLabStore();
 
@@ -486,7 +489,7 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
               <div className="group h-64 sm:h-80 lg:h-full rounded-2xl overflow-hidden border border-white/25 bg-sky-900 relative shadow-2xl">
                 <img
                   src="/src/assets/images/hero_pathology_lab_1797004045660.jpg"
-                  alt="Research Pathology, Siwan NABL accredited clinical pathology laboratory"
+                  alt="RESEARCH LAB AND DIAGNOSTIC CENTRE NABL accredited clinical pathology laboratory"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
@@ -1036,13 +1039,26 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                 </p>
               )}
 
-              <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-6 text-xs text-slate-600">
-                <span className="inline-flex items-center gap-1.5 font-medium text-teal-800">
-                  <ShieldCheck className="w-4 h-4 text-teal-600" />
-                  Barcoded Cold-Chain Transit
-                </span>
-                <span>Mobile: <strong className="font-mono-data text-sky-900">{cms.helplinePhone}</strong>{cms.contactPerson ? ` (${cms.contactPerson})` : ''}</span>
-                <span>Support: <strong className="text-sky-900">{cms.supportEmail}</strong></span>
+              <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-teal-800">
+                    <ShieldCheck className="w-4 h-4 text-teal-600" />
+                    Barcoded Cold-Chain Transit
+                  </span>
+                  {cms.contactPerson && (
+                    <span>Owner: <strong className="text-sky-950">{cms.contactPerson}</strong></span>
+                  )}
+                  <span>Contact: <strong className="font-mono-data text-sky-900">{cms.helplinePhone}</strong></span>
+                  <span>Email: <strong className="text-sky-900">{cms.supportEmail}</strong></span>
+                </div>
+                <button
+                  type="button"
+                  onClick={onOpenQrModal}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold rounded-xl cursor-pointer transition-colors whitespace-nowrap"
+                >
+                  <QrCode className="w-4 h-4 text-sky-800" />
+                  <span>Scan / Print User QR</span>
+                </button>
               </div>
             </div>
           </div>

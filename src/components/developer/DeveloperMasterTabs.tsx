@@ -553,11 +553,20 @@ export const DeveloperCmsAndPaymentTab: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block font-semibold text-slate-700 mb-1">Contact Person / Director</label>
+            <label className="block font-semibold text-slate-700 mb-1">Owner Name</label>
             <input
               type="text"
               value={cmsDraft.contactPerson ?? ''}
               onChange={(e) => setCmsDraft({ ...cmsDraft, contactPerson: e.target.value })}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+            />
+          </div>
+          <div>
+            <label className="block font-semibold text-slate-700 mb-1">Lab Email</label>
+            <input
+              type="email"
+              value={cmsDraft.supportEmail}
+              onChange={(e) => setCmsDraft({ ...cmsDraft, supportEmail: e.target.value })}
               className="w-full px-3 py-2 border border-slate-300 rounded-lg"
             />
           </div>
@@ -568,6 +577,15 @@ export const DeveloperCmsAndPaymentTab: React.FC = () => {
               value={cmsDraft.labAddress}
               onChange={(e) => setCmsDraft({ ...cmsDraft, labAddress: e.target.value })}
               className="w-full px-3 py-2 border border-slate-300 rounded-lg"
+            />
+          </div>
+          <div>
+            <label className="block font-semibold text-slate-700 mb-1">Lab Logo Path / URL</label>
+            <input
+              type="text"
+              value={cmsDraft.logoUrl ?? ''}
+              onChange={(e) => setCmsDraft({ ...cmsDraft, logoUrl: e.target.value })}
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono-data"
             />
           </div>
           <div className="sm:col-span-2">

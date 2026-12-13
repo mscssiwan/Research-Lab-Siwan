@@ -68,13 +68,21 @@ export const StaffWorkspaceShell: React.FC = () => {
       <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
         <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-lg overflow-hidden">
           <div className="px-6 py-5 border-b border-slate-100 flex items-center gap-3">
-            <div className="p-2.5 bg-slate-100 rounded-xl">
-              {isDeveloper ? (
-                <Terminal className="w-5 h-5 text-slate-900" />
-              ) : (
-                <ShieldCheck className="w-5 h-5 text-teal-700" />
-              )}
-            </div>
+            {cms.logoUrl ? (
+              <img
+                src={cms.logoUrl}
+                alt={cms.labName}
+                className="w-11 h-11 rounded-full object-cover border border-sky-200 shrink-0"
+              />
+            ) : (
+              <div className="p-2.5 bg-slate-100 rounded-xl">
+                {isDeveloper ? (
+                  <Terminal className="w-5 h-5 text-slate-900" />
+                ) : (
+                  <ShieldCheck className="w-5 h-5 text-teal-700" />
+                )}
+              </div>
+            )}
             <div>
               <p className="text-xs font-medium text-slate-500">
                 {cms.labName} · {isDeveloper ? '/developer' : '/admin'}
@@ -191,11 +199,20 @@ export const StaffWorkspaceShell: React.FC = () => {
       {/* Persistent SaaS Sidebar (256px) */}
       <aside className="no-print w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 shrink-0 flex flex-col justify-between">
         <div>
-          <div className="px-5 py-4 border-b border-slate-100">
-            <p className="text-[11px] font-semibold text-teal-700 uppercase tracking-wide">
-              {isDeveloper ? 'Developer Console' : 'Lab Admin Console'}
-            </p>
-            <p className="text-base font-extrabold text-slate-900 truncate mt-0.5">{cms.labName}</p>
+          <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-2.5">
+            {cms.logoUrl && (
+              <img
+                src={cms.logoUrl}
+                alt={cms.labName}
+                className="w-9 h-9 rounded-full object-cover border border-sky-200 shrink-0"
+              />
+            )}
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold text-teal-700 uppercase tracking-wide">
+                {isDeveloper ? 'Developer Console' : 'Lab Admin Console'}
+              </p>
+              <p className="text-xs font-extrabold text-slate-900 truncate mt-0.5">{cms.labName}</p>
+            </div>
           </div>
 
           <nav className="p-3 flex lg:flex-col gap-1 overflow-x-auto">

@@ -135,13 +135,22 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({ book
           <div className="p-6 sm:p-8 space-y-6 text-slate-900 bg-white max-h-[82vh] overflow-y-auto print:max-h-none print:overflow-visible">
             {/* Lab Header */}
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b-2 border-sky-900">
-              <div>
-                <h1 className="text-2xl font-extrabold tracking-tight text-sky-900">{cms.labName}</h1>
-                <p className="text-xs font-semibold text-teal-700 mt-0.5">{cms.tagline}</p>
-                <p className="text-xs text-slate-600 mt-1">{cms.labAddress}</p>
-                <p className="text-xs text-slate-600 font-mono-data">
-                  Mobile: {cms.helplinePhone}{cms.contactPerson ? ` (${cms.contactPerson})` : ''} · {cms.supportEmail}
-                </p>
+              <div className="flex items-start gap-3.5">
+                {cms.logoUrl && (
+                  <img
+                    src={cms.logoUrl}
+                    alt={cms.labName}
+                    className="w-14 h-14 rounded-full object-cover border border-sky-900 shrink-0"
+                  />
+                )}
+                <div>
+                  <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-sky-900">{cms.labName}</h1>
+                  <p className="text-xs font-semibold text-teal-700 mt-0.5">{cms.tagline}</p>
+                  <p className="text-xs text-slate-600 mt-1">{cms.labAddress}</p>
+                  <p className="text-xs text-slate-600 font-mono-data">
+                    {cms.contactPerson ? `Owner: ${cms.contactPerson} · ` : ''}Contact: {cms.helplinePhone} · {cms.supportEmail}
+                  </p>
+                </div>
               </div>
               <div className="flex items-center gap-4 shrink-0">
                 <div className="text-right text-xs">

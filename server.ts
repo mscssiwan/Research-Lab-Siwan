@@ -151,7 +151,7 @@ Keep total length under 190 words. Never diagnose diseases or prescribe medicine
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Research Pathology, Siwan server running on port ${PORT}`);
+    console.log(`RESEARCH LAB AND DIAGNOSTIC CENTRE server running on port ${PORT}`);
   });
 }
 

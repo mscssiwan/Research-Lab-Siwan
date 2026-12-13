@@ -263,6 +263,7 @@ export interface UserAccount {
 
 export interface CmsConfig {
   labName: string;
+  logoUrl?: string;
   tagline: string;
   accreditationText: string;
   helplinePhone: string;

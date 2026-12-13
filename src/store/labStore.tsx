@@ -35,7 +35,7 @@ import type {
   WhatsAppDispatchLog,
 } from '../types/lab';
 
-const STORAGE_KEY = 'swasthpath_lab_state_v8';
+const STORAGE_KEY = 'swasthpath_lab_state_v9';
 
 interface PersistedState {
   tests: LabTest[];

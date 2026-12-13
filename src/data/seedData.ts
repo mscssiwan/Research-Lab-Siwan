@@ -959,13 +959,14 @@ export const SEED_PRESCRIPTIONS: PrescriptionRequest[] = [
 ];
 
 export const SEED_CMS: CmsConfig = {
-  labName: 'Research Pathology, Siwan',
+  labName: 'RESEARCH LAB AND DIAGNOSTIC CENTRE',
+  logoUrl: '/assets/aistudio/RESEARCH_LAB_DIAGNOSTIC_CENTER_LOGO_b64abca0.jpeg',
   tagline: 'NABL & CAP Accredited National Reference Laboratory',
   accreditationText: 'NABL ISO 15189 Accredited · CAP Certified · MD Pathologist Verified',
-  helplinePhone: '+91 91231 87500',
-  contactPerson: 'Mr. MD Gulam Shabir',
-  supportEmail: 'care@researchpathologysiwan.in',
-  labAddress: 'Siswan Dhala, Siwan, Bihar - 841226',
+  helplinePhone: '9123187500',
+  contactPerson: 'Mohmmad Golam Sabir',
+  supportEmail: 'researchlabdiagnosticcentre@gmail.com',
+  labAddress: 'Station Road, Near Siswan Dhala, Siwan, Bihar',
   heroTitle: 'Precision Pathology for Preventive & Longevity Care',
   heroSubtitle:
     'NABL-accredited blood diagnostics, 90-minute cold-chain home collection, and painless micro-kits—paired with optimal-range biomarker tracking and MD-verified digital reports.',
@@ -977,7 +978,7 @@ export const SEED_CMS: CmsConfig = {
 export const SEED_PAYMENT_CONFIG: PaymentConfig = {
   razorpayKeyId: 'rzp_live_researchpath_98410',
   upiMerchantVpa: 'researchpathology.siwan@icici',
-  upiMerchantName: 'Research Pathology, Siwan',
+  upiMerchantName: 'RESEARCH LAB AND DIAGNOSTIC CENTRE',
   gstRatePercent: 0,
   gstin: '10AABCR9412H1Z5',
   smsNotifications: true,
