@@ -1048,8 +1048,10 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                   {cms.contactPerson && (
                     <span>Owner: <strong className="text-sky-950">{cms.contactPerson}</strong></span>
                   )}
-                  <span>Mobile: <strong className="font-mono-data text-sky-900">{cms.helplinePhone}</strong></span>
-                  <span>Mail: <strong className="text-sky-900">{cms.supportEmail}</strong></span>
+                  <div className="space-y-0.5">
+                    <p>Mobile: <strong className="font-mono-data text-sky-900">{cms.helplinePhone}</strong></p>
+                    <p>Mail: <strong className="text-sky-900">{cms.supportEmail}</strong></p>
+                  </div>
                 </div>
                 <button
                   type="button"

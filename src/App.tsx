@@ -82,9 +82,10 @@ const AppShell: React.FC = () => {
                   <p className="mt-1 text-amber-300 font-semibold">Owner: {cms.contactPerson}</p>
                 )}
                 <p className="mt-1 text-sky-100/85">{cms.labAddress}</p>
-                <p className="mt-1 font-mono-data text-teal-300">
-                  Mobile: {cms.helplinePhone} · Mail: {cms.supportEmail}
-                </p>
+                <div className="mt-1.5 font-mono-data text-teal-300 space-y-0.5">
+                  <p>Mobile: {cms.helplinePhone}</p>
+                  <p>Mail: {cms.supportEmail}</p>
+                </div>
               </div>
             </div>
 
