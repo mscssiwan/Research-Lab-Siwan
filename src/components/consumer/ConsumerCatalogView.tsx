@@ -489,12 +489,12 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
               <div className="group h-64 sm:h-80 lg:h-full rounded-2xl overflow-hidden border border-white/25 bg-sky-900 relative shadow-2xl">
                 <img
                   src="/src/assets/images/hero_pathology_lab_1797004045660.jpg"
-                  alt="RESEARCH LAB AND DIAGNOSTIC CENTRE NABL accredited clinical pathology laboratory"
+                  alt="RESEARCH LAB AND DIAGNOSTIC CENTRE clinical pathology laboratory"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent p-5 text-white">
-                  <p className="text-xs font-semibold text-amber-300">Central Reference Lab · ISO 15189</p>
+                  <p className="text-xs font-semibold text-amber-300">Advanced Clinical Pathology Lab</p>
                   <p className="text-sm font-semibold mt-0.5 leading-snug">
                     Automated Roche & Siemens Analyzers · Cold-Chain Barcoded Samples
                   </p>
@@ -943,7 +943,7 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
               {
                 num: '02',
                 title: 'Barcoded Cold-Chain Transit',
-                desc: 'Every vacutainer is barcoded at your doorstep and transported in 2°C–8°C temperature-monitored kits directly to our NABL reference analyzers.',
+                desc: 'Every vacutainer is barcoded at your doorstep and transported in 2°C–8°C temperature-monitored kits directly to our automated reference analyzers.',
                 border: 'border-teal-200/80',
                 badgeGrad: 'from-teal-600 to-emerald-600',
               },
@@ -1048,8 +1048,8 @@ export const ConsumerCatalogView: React.FC<ConsumerCatalogViewProps> = ({
                   {cms.contactPerson && (
                     <span>Owner: <strong className="text-sky-950">{cms.contactPerson}</strong></span>
                   )}
-                  <span>Contact: <strong className="font-mono-data text-sky-900">{cms.helplinePhone}</strong></span>
-                  <span>Email: <strong className="text-sky-900">{cms.supportEmail}</strong></span>
+                  <span>Mobile: <strong className="font-mono-data text-sky-900">{cms.helplinePhone}</strong></span>
+                  <span>Mail: <strong className="text-sky-900">{cms.supportEmail}</strong></span>
                 </div>
                 <button
                   type="button"

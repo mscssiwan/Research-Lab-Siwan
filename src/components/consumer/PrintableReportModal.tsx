@@ -148,7 +148,7 @@ export const PrintableReportModal: React.FC<PrintableReportModalProps> = ({ book
                   <p className="text-xs font-semibold text-teal-700 mt-0.5">{cms.tagline}</p>
                   <p className="text-xs text-slate-600 mt-1">{cms.labAddress}</p>
                   <p className="text-xs text-slate-600 font-mono-data">
-                    {cms.contactPerson ? `Owner: ${cms.contactPerson} · ` : ''}Contact: {cms.helplinePhone} · {cms.supportEmail}
+                    {cms.contactPerson ? `Owner: ${cms.contactPerson} · ` : ''}Mobile: {cms.helplinePhone} · Mail: {cms.supportEmail}
                   </p>
                 </div>
               </div>

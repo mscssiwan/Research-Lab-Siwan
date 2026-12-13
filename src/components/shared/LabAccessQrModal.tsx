@@ -102,11 +102,15 @@ export const LabAccessQrModal: React.FC<LabAccessQrModalProps> = ({ open, onClos
                 </div>
                 <div className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-sky-800 shrink-0" />
-                  <span className="font-mono-data font-semibold text-slate-900">{cms.helplinePhone}</span>
+                  <span>
+                    Mobile: <strong className="font-mono-data text-slate-900">{cms.helplinePhone}</strong>
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Mail className="w-3.5 h-3.5 text-teal-700 shrink-0" />
-                  <span className="break-all">{cms.supportEmail}</span>
+                  <span className="break-all">
+                    Mail: <strong className="text-slate-900">{cms.supportEmail}</strong>
+                  </span>
                 </div>
               </div>
             </div>
