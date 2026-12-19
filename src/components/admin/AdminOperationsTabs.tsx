@@ -12,6 +12,8 @@ import {
   X,
   AlertTriangle,
   MessageCircle,
+  Building2,
+  ArrowRight,
 } from 'lucide-react';
 import { useLabStore } from '../../store/labStore';
 import { PrintableReportModal } from '../consumer/PrintableReportModal';
@@ -34,7 +36,7 @@ const ALL_STATUSES: BookingStatus[] = [
 ];
 
 export const AdminOverviewTab: React.FC<{ onNavigate: (tab: string) => void }> = ({ onNavigate }) => {
-  const { bookings, prescriptions, sendWhatsappReminders } = useLabStore();
+  const { bookings, prescriptions, users, sendWhatsappReminders } = useLabStore();
 
   const metrics = useMemo(() => {
     const pendingCollections = bookings.filter(
@@ -47,6 +49,15 @@ export const AdminOverviewTab: React.FC<{ onNavigate: (tab: string) => void }> =
     const dueRows = financeRows.filter((r) => r.dueAmount > 0);
     const overdueRows = financeRows.filter((r) => r.isOverdue);
     const pendingRx = prescriptions.filter((r) => r.status === 'Pending Review').length;
+
+    const franchisees = users.filter((u) => u.role === 'franchisee');
+    const activeFranchisees = franchisees.filter((u) => u.status === 'Active').length;
+    const franchiseeOrders = bookings.filter((b) => b.orderType === 'franchisee');
+    const franchiseeSales = franchiseeOrders.reduce((s, b) => s + b.totalAmount, 0);
+    const franchiseeDue = financeRows
+      .filter((r) => r.booking.orderType === 'franchisee')
+      .reduce((s, r) => s + r.dueAmount, 0);
+
     return {
       totalBookings: bookings.length,
       pendingCollections,
@@ -56,8 +67,13 @@ export const AdminOverviewTab: React.FC<{ onNavigate: (tab: string) => void }> =
       dueRows,
       overdueRows,
       pendingRx,
+      franchiseeCount: franchisees.length,
+      activeFranchisees,
+      franchiseeOrderCount: franchiseeOrders.length,
+      franchiseeSales,
+      franchiseeDue,
     };
-  }, [bookings, prescriptions]);
+  }, [bookings, prescriptions, users]);
 
   return (
     <div className="space-y-6">
@@ -163,6 +179,53 @@ export const AdminOverviewTab: React.FC<{ onNavigate: (tab: string) => void }> =
             Due: ₹{metrics.totalDue.toLocaleString('en-IN')} · View Tracker →
           </button>
         </div>
+      </div>
+
+      {/* Franchisee Control Quick Access Card */}
+      <div className="bg-gradient-to-r from-emerald-50 via-white to-sky-50 border border-emerald-200 rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
+            <Building2 className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="text-sm font-extrabold text-slate-900">Franchisee Control & Sales</h2>
+            <p className="text-xs text-slate-600 mt-0.5">
+              Add new franchisee partners, create/reset their User ID & Password, suspend accounts, and track centre-wise B2B sales.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mt-2.5 text-xs">
+              <span className="text-slate-700">
+                Partners:{' '}
+                <strong className="font-mono-data text-slate-900">
+                  {metrics.activeFranchisees}/{metrics.franchiseeCount} Active
+                </strong>
+              </span>
+              <span className="text-slate-700">
+                B2B Orders:{' '}
+                <strong className="font-mono-data text-slate-900">{metrics.franchiseeOrderCount}</strong>
+              </span>
+              <span className="text-slate-700">
+                Total B2B Sale:{' '}
+                <strong className="font-mono-data text-emerald-800">
+                  ₹{metrics.franchiseeSales.toLocaleString('en-IN')}
+                </strong>
+              </span>
+              {metrics.franchiseeDue > 0 && (
+                <span className="text-amber-700 font-semibold font-mono-data">
+                  Due: ₹{metrics.franchiseeDue.toLocaleString('en-IN')}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('franchisees')}
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg cursor-pointer whitespace-nowrap shrink-0"
+        >
+          <span>Open Franchisee Control</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
       </div>
 
       <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">

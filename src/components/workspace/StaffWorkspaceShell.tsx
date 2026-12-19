@@ -193,7 +193,7 @@ export const StaffWorkspaceShell: React.FC = () => {
     { id: 'availability', label: 'Products & Coupons', icon: <Tags className="w-4 h-4" /> },
     {
       id: 'franchisees',
-      label: 'Franchisees & Sales',
+      label: 'Franchisee Control',
       icon: <Building2 className="w-4 h-4" />,
       badge: franchiseeCount > 0 ? franchiseeCount : undefined,
     },
@@ -307,22 +307,45 @@ export const StaffWorkspaceShell: React.FC = () => {
             <span className="mx-2">/</span>
             <span className="font-bold text-slate-900">{currentTabLabel}</span>
           </div>
-          <div className="flex items-center gap-3 text-xs">
+          <div className="flex items-center gap-2 sm:gap-3 text-xs shrink-0">
+            <button
+              type="button"
+              onClick={() => setActiveTab('franchisees')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold border cursor-pointer transition-colors whitespace-nowrap ${
+                activeTab === 'franchisees'
+                  ? 'bg-emerald-700 text-white border-emerald-800'
+                  : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-200'
+              }`}
+            >
+              <Building2 className="w-3.5 h-3.5" />
+              <span>Franchisee Control</span>
+              {franchiseeCount > 0 && (
+                <span
+                  className={`font-mono-data text-[10px] px-1.5 py-0.5 rounded font-bold ${
+                    activeTab === 'franchisees'
+                      ? 'bg-emerald-800 text-emerald-100'
+                      : 'bg-emerald-200/80 text-emerald-900'
+                  }`}
+                >
+                  {franchiseeCount}
+                </span>
+              )}
+            </button>
             <button
               type="button"
               onClick={() => setBrochureOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 rounded-lg font-semibold cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 rounded-lg font-semibold cursor-pointer whitespace-nowrap"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Features PDF</span>
             </button>
-            <span className="font-mono-data text-slate-500 hidden sm:inline">
+            <span className="font-mono-data text-slate-500 hidden md:inline">
               Operator: {currentUser.name}
             </span>
             <button
               type="button"
               onClick={() => logoutRole(activeRole)}
-              className="lg:hidden text-rose-700 font-semibold cursor-pointer"
+              className="lg:hidden text-rose-700 font-semibold cursor-pointer whitespace-nowrap"
             >
               Sign Out
             </button>
