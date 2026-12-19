@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useLabStore } from '../../store/labStore';
+import { getFranchisePrice } from '../../utils/pricing';
 import type { Coupon, HealthPackage, LabTest } from '../../types/lab';
 
 const TEST_CATEGORIES: LabTest['category'][] = [
@@ -137,6 +138,7 @@ export const AdminCatalogManagerTab: React.FC = () => {
       turnaroundTime: 'Same Day (10 hrs)',
       mrp: 1999,
       price: 999,
+      franchisePrice: 480,
       available: true,
       imageUrl: '',
       highlights: ['Free Home Sample Collection', 'Doctor Verified Digital Report'],
@@ -163,6 +165,7 @@ export const AdminCatalogManagerTab: React.FC = () => {
       turnaroundTime: 'Same Day (8 hrs)',
       mrp: 750,
       price: 450,
+      franchisePrice: 200,
       available: true,
       imageUrl: '',
       parameters: [
@@ -224,6 +227,10 @@ export const AdminCatalogManagerTab: React.FC = () => {
       subtitle: editingPkg.subtitle.trim() || 'Comprehensive preventive diagnostic package at Research Pathology, Siwan.',
       price: Math.max(1, Number(editingPkg.price) || 0),
       mrp: Math.max(Number(editingPkg.price) || 0, Number(editingPkg.mrp) || 0),
+      franchisePrice: Math.max(
+        1,
+        Number(editingPkg.franchisePrice) || getFranchisePrice({ price: Number(editingPkg.price) || 1 })
+      ),
       totalParametersCount: Math.max(1, Number(editingPkg.totalParametersCount) || 1),
       imageUrl: editingPkg.imageUrl?.trim() || undefined,
       highlights: highlights.length > 0 ? highlights : ['Doctor Verified Digital Report'],
@@ -246,6 +253,10 @@ export const AdminCatalogManagerTab: React.FC = () => {
         'Accurate laboratory diagnostic assay with MD Pathologist verification.',
       price: Math.max(1, Number(editingTest.price) || 0),
       mrp: Math.max(Number(editingTest.price) || 0, Number(editingTest.mrp) || 0),
+      franchisePrice: Math.max(
+        1,
+        Number(editingTest.franchisePrice) || getFranchisePrice({ price: Number(editingTest.price) || 1 })
+      ),
       imageUrl: editingTest.imageUrl?.trim() || undefined,
       available: publishLive,
     });
@@ -360,6 +371,9 @@ export const AdminCatalogManagerTab: React.FC = () => {
                         {pkg.code} · {pkg.category} · {pkg.totalParametersCount} params ·{' '}
                         <span className="line-through text-slate-400">₹{pkg.mrp}</span>{' '}
                         <strong className="text-sky-900">₹{pkg.price}</strong>
+                        <span className="ml-2 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[11px]">
+                          Franchisee B2B: ₹{getFranchisePrice(pkg)}
+                        </span>
                       </p>
                     </div>
                   </div>
@@ -494,6 +508,9 @@ export const AdminCatalogManagerTab: React.FC = () => {
                         {test.code} · {test.category} · {test.sampleType} ·{' '}
                         <span className="line-through text-slate-400">₹{test.mrp}</span>{' '}
                         <strong className="text-sky-900">₹{test.price}</strong>
+                        <span className="ml-2 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[11px]">
+                          Franchisee B2B: ₹{getFranchisePrice(test)}
+                        </span>
                       </p>
                     </div>
                   </div>
@@ -755,8 +772,8 @@ export const AdminCatalogManagerTab: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Price, MRP, Category, Parameter Count */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {/* Price, Franchisee B2B Price, MRP, Category, Parameter Count */}
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                   <div>
                     <label className="block font-semibold text-slate-700 mb-1">Offer Price (₹) *</label>
                     <input
@@ -765,6 +782,18 @@ export const AdminCatalogManagerTab: React.FC = () => {
                       value={editingPkg.price}
                       onChange={(e) => setEditingPkg({ ...editingPkg, price: Number(e.target.value) })}
                       className="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono-data font-bold text-sky-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-emerald-800 mb-1">Franchisee B2B (₹)</label>
+                    <input
+                      type="number"
+                      min={1}
+                      value={editingPkg.franchisePrice ?? getFranchisePrice(editingPkg)}
+                      onChange={(e) =>
+                        setEditingPkg({ ...editingPkg, franchisePrice: Number(e.target.value) })
+                      }
+                      className="w-full px-3 py-2 border border-emerald-400 bg-emerald-50/60 rounded-lg font-mono-data font-bold text-emerald-900"
                     />
                   </div>
                   <div>
@@ -806,6 +835,9 @@ export const AdminCatalogManagerTab: React.FC = () => {
                     />
                   </div>
                 </div>
+                <p className="text-[11px] text-emerald-800 -mt-2">
+                  Note: <strong>Franchisee B2B Price</strong> is completely hidden from general customers and visible only inside the Franchisee Login Panel.
+                </p>
 
                 {/* Description */}
                 <div>
@@ -1010,8 +1042,8 @@ export const AdminCatalogManagerTab: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Price, MRP, Category, Sample Type */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {/* Price, Franchisee B2B Price, MRP, Category, Sample Type */}
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                   <div>
                     <label className="block font-semibold text-slate-700 mb-1">Offer Price (₹) *</label>
                     <input
@@ -1020,6 +1052,18 @@ export const AdminCatalogManagerTab: React.FC = () => {
                       value={editingTest.price}
                       onChange={(e) => setEditingTest({ ...editingTest, price: Number(e.target.value) })}
                       className="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono-data font-bold text-sky-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-emerald-800 mb-1">Franchisee B2B (₹)</label>
+                    <input
+                      type="number"
+                      min={1}
+                      value={editingTest.franchisePrice ?? getFranchisePrice(editingTest)}
+                      onChange={(e) =>
+                        setEditingTest({ ...editingTest, franchisePrice: Number(e.target.value) })
+                      }
+                      className="w-full px-3 py-2 border border-emerald-400 bg-emerald-50/60 rounded-lg font-mono-data font-bold text-emerald-900"
                     />
                   </div>
                   <div>

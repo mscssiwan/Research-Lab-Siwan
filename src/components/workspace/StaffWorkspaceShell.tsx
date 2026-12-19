@@ -16,8 +16,10 @@ import {
   ArrowRight,
   ArrowLeft,
   IndianRupee,
+  FileText,
 } from 'lucide-react';
 import { useLabStore } from '../../store/labStore';
+import { FeaturesBrochureModal } from '../shared/FeaturesBrochureModal';
 import {
   AdminBookingsTab,
   AdminOverviewTab,
@@ -37,6 +39,7 @@ export const StaffWorkspaceShell: React.FC = () => {
   const { activeRole, currentUser, cms, logoutRole, authenticateUser, switchRole, users, bookings } = useLabStore();
   const isDeveloper = activeRole === 'developer';
   const [activeTab, setActiveTab] = useState<string>('overview');
+  const [brochureOpen, setBrochureOpen] = useState(false);
 
   const dueCount = React.useMemo(
     () => buildFinanceRows(bookings).filter((r) => r.dueAmount > 0).length,
@@ -273,6 +276,14 @@ export const StaffWorkspaceShell: React.FC = () => {
               Storefront →
             </button>
           </div>
+          <button
+            type="button"
+            onClick={() => setBrochureOpen(true)}
+            className="w-full mt-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 rounded-lg font-bold cursor-pointer transition-colors"
+          >
+            <FileText className="w-3.5 h-3.5 text-sky-800" />
+            <span>Features Brochure PDF</span>
+          </button>
         </div>
       </aside>
 
@@ -284,7 +295,15 @@ export const StaffWorkspaceShell: React.FC = () => {
             <span className="mx-2">/</span>
             <span className="font-bold text-slate-900">{currentTabLabel}</span>
           </div>
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex items-center gap-3 text-xs">
+            <button
+              type="button"
+              onClick={() => setBrochureOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 rounded-lg font-semibold cursor-pointer"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Features PDF</span>
+            </button>
             <span className="font-mono-data text-slate-500 hidden sm:inline">
               Operator: {currentUser.name}
             </span>
@@ -311,6 +330,7 @@ export const StaffWorkspaceShell: React.FC = () => {
           {isDeveloper && activeTab === 'analytics' && <DeveloperAnalyticsAndLogsTab />}
         </div>
       </main>
+      <FeaturesBrochureModal open={brochureOpen} onClose={() => setBrochureOpen(false)} />
     </div>
   );
 };

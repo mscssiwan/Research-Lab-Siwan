@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ShoppingBag, UserCheck, ShieldCheck, Terminal, LogIn, Activity, QrCode } from 'lucide-react';
+import { ShoppingBag, UserCheck, ShieldCheck, Terminal, LogIn, Activity, QrCode, Building2 } from 'lucide-react';
 import { useLabStore } from '../../store/labStore';
 import type { UserRole } from '../../types/lab';
 
@@ -24,24 +24,34 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenPrescriptionModal, o
 
   const activeUser = loggedInUserByRole[activeRole];
 
-  const dummyButtons: Array<{ role: UserRole; label: string; activeClass: string; icon: React.ReactNode }> = [
+  const dummyButtons: Array<{ role: UserRole; label: string; activeClass: string; icon: React.ReactNode; bypassAuth?: boolean }> = [
     {
       role: 'consumer',
       label: 'Consumer',
       activeClass: 'bg-sky-500 text-white shadow-xs',
       icon: <UserCheck className="w-3.5 h-3.5" />,
+      bypassAuth: true,
+    },
+    {
+      role: 'franchisee',
+      label: 'Franchisee',
+      activeClass: 'bg-emerald-500 text-white shadow-xs',
+      icon: <Building2 className="w-3.5 h-3.5" />,
+      bypassAuth: false,
     },
     {
       role: 'admin',
       label: 'Admin',
       activeClass: 'bg-teal-500 text-white shadow-xs',
       icon: <ShieldCheck className="w-3.5 h-3.5" />,
+      bypassAuth: true,
     },
     {
       role: 'developer',
       label: 'Developer',
       activeClass: 'bg-amber-400 text-slate-950 font-semibold shadow-xs',
       icon: <Terminal className="w-3.5 h-3.5" />,
+      bypassAuth: true,
     },
   ];
 
@@ -65,7 +75,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({ onOpenPrescriptionModal, o
                 <button
                   key={btn.role}
                   type="button"
-                  onClick={() => switchRole(btn.role, true)}
+                  onClick={() => switchRole(btn.role, btn.bypassAuth ?? true)}
                   className={`relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                     isSelected
                       ? btn.activeClass

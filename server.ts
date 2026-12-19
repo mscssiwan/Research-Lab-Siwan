@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
@@ -31,6 +32,17 @@ async function startServer() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, service: 'research-pathology-siwan' });
+  });
+
+  app.get('/api/features-brochure.pdf', (_req, res) => {
+    const publicPdf = path.resolve(__dirname, 'public', 'RESEARCH_LAB_Features_Brochure.pdf');
+    const distPdf = path.resolve(__dirname, 'dist', 'RESEARCH_LAB_Features_Brochure.pdf');
+    const target = fs.existsSync(publicPdf) ? publicPdf : distPdf;
+    if (!fs.existsSync(target)) {
+      res.status(404).send('Features brochure PDF not found.');
+      return;
+    }
+    res.download(target, 'RESEARCH_LAB_Features_Brochure.pdf');
   });
 
   app.post('/api/health-assistant', async (req, res) => {

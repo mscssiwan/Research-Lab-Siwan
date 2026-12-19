@@ -96,14 +96,41 @@ const storageAdapter = {
         }
         return u;
       });
+      // Ensure default demo Franchisee Owner exists even on previously cached sessions
+      const hasFranchisee = migratedUsers.some((u) => u.role === 'franchisee');
+      if (!hasFranchisee) {
+        const seedFranchisee = defaults.users.find((u) => u.role === 'franchisee');
+        if (seedFranchisee) {
+          migratedUsers.push(seedFranchisee);
+        }
+      }
+
+      const seedTestMap = new Map(defaults.tests.map((t) => [t.id, t]));
+      const migratedTests = (parsed.tests?.length ? parsed.tests : defaults.tests).map((t) => ({
+        ...t,
+        franchisePrice:
+          t.franchisePrice ??
+          seedTestMap.get(t.id)?.franchisePrice ??
+          Math.max(10, Math.round((t.price * 0.48) / 10) * 10),
+      }));
+
+      const seedPkgMap = new Map(defaults.packages.map((p) => [p.id, p]));
+      const migratedPackages = (parsed.packages?.length ? parsed.packages : defaults.packages).map((p) => ({
+        ...p,
+        franchisePrice:
+          p.franchisePrice ??
+          seedPkgMap.get(p.id)?.franchisePrice ??
+          Math.max(10, Math.round((p.price * 0.48) / 10) * 10),
+      }));
+
       const migratedAuditLogs = (parsed.auditLogs ?? defaults.auditLogs).map((log) =>
         log.actorName.includes('Kavita Mehta') || log.actorName.includes('Arjun Malhotra')
           ? { ...log, actorName: defaults.cms.contactPerson || 'Mohammad Golam Sabir' }
           : log
       );
       return {
-        tests: parsed.tests?.length ? parsed.tests : defaults.tests,
-        packages: parsed.packages?.length ? parsed.packages : defaults.packages,
+        tests: migratedTests,
+        packages: migratedPackages,
         bookings: parsed.bookings?.length ? parsed.bookings : defaults.bookings,
         prescriptions: parsed.prescriptions ?? defaults.prescriptions,
         coupons: parsed.coupons ?? defaults.coupons,
@@ -143,6 +170,9 @@ function getRoleFromLocation(): UserRole {
   const portal = (new URLSearchParams(window.location.search).get('portal') ?? '').toLowerCase();
   if (path.startsWith('/developer') || hash.startsWith('#/developer') || portal === 'developer') {
     return 'developer';
+  }
+  if (path.startsWith('/franchisee') || hash.startsWith('#/franchisee') || portal === 'franchisee') {
+    return 'franchisee';
   }
   if (path.startsWith('/admin') || hash.startsWith('#/admin') || portal === 'admin') {
     return 'admin';
@@ -205,6 +235,13 @@ interface LabContextValue {
   toggleCoupon: (code: string) => void;
 
   createAdminUser: (name: string, email: string, phone: string, passwordHint: string) => void;
+  createFranchiseeUser: (
+    name: string,
+    centerName: string,
+    email: string,
+    phone: string,
+    passwordHint: string
+  ) => void;
   toggleUserStatus: (userId: string) => void;
   updateUserPermissions: (userId: string, permissions: UserAccount['permissions']) => void;
   updateCms: (cms: CmsConfig) => void;
@@ -226,6 +263,7 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [loggedInUserByRole, setLoggedInUserByRole] = useState<Record<UserRole, UserAccount | null>>(() => ({
     consumer: state.users.find((u) => u.role === 'consumer') ?? null,
+    franchisee: null,
     admin: null,
     developer: null,
   }));
@@ -286,7 +324,14 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const syncUrlToRole = (role: UserRole) => {
     if (typeof window === 'undefined') return;
-    const targetPath = role === 'admin' ? '/admin' : role === 'developer' ? '/developer' : '/';
+    const targetPath =
+      role === 'admin'
+        ? '/admin'
+        : role === 'developer'
+        ? '/developer'
+        : role === 'franchisee'
+        ? '/franchisee'
+        : '/';
     if (window.location.pathname !== targetPath) {
       window.history.pushState({}, '', targetPath);
     }
@@ -308,7 +353,9 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       setActiveRole(role);
       setLoginModalRole(null);
-      pushToast({ type: 'info', title: `Signed in to ${role === 'admin' ? 'Admin' : 'Developer'} Panel` });
+      const roleLabel =
+        role === 'admin' ? 'Admin' : role === 'franchisee' ? 'Franchisee Partner' : 'Developer';
+      pushToast({ type: 'info', title: `Signed in to ${roleLabel} Panel` });
     } else {
       setActiveRole(role);
       setLoginModalRole(null);
@@ -387,7 +434,7 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const createBooking = (input: Omit<Booking, 'id' | 'createdAt' | 'status'>): Booking => {
     const num = Math.floor(8510 + Math.random() * 1480);
-    const id = `SP-2026-${num}`;
+    const id = input.orderType === 'franchisee' ? `FR-2026-${num}` : `SP-2026-${num}`;
     const isMicroKit = input.collectionMode === 'Self-Collection Micro-Kit';
 
     const newBooking: Booking = {
@@ -977,6 +1024,46 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     pushToast({ type: 'success', title: `Created Admin: ${name}` });
   };
 
+  const createFranchiseeUser = (
+    name: string,
+    centerName: string,
+    email: string,
+    phone: string,
+    passwordHint: string
+  ) => {
+    const centerCode = `FR-SWN-${Math.floor(100 + Math.random() * 899)}`;
+    const newPartner: UserAccount = {
+      id: `user-franchisee-${Date.now()}`,
+      name: name.trim(),
+      centerName: centerName.trim() || `${name.trim()} Collection Centre`,
+      centerCode,
+      email: email.trim(),
+      phone: phone.trim(),
+      role: 'franchisee',
+      status: 'Active',
+      passwordHint: passwordHint || 'partner@2026',
+      permissions: { manageBookings: false, uploadReports: false, toggleCatalog: false, manageCoupons: false },
+      createdAt: new Date().toISOString(),
+    };
+    setState((prev) => ({
+      ...prev,
+      users: [...prev.users, newPartner],
+      auditLogs: appendLog(
+        prev.auditLogs,
+        currentUser,
+        activeRole,
+        'FRANCHISEE_CREATED',
+        email,
+        `Created Franchisee Partner (${centerCode}) for ${newPartner.centerName}`
+      ),
+    }));
+    pushToast({
+      type: 'success',
+      title: `Created Franchisee: ${newPartner.centerName}`,
+      description: `Partner Code: ${centerCode}`,
+    });
+  };
+
   const toggleUserStatus = (userId: string) => {
     setState((prev) => {
       const target = prev.users.find((u) => u.id === userId);
@@ -1078,6 +1165,7 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       upsertCoupon,
       toggleCoupon,
       createAdminUser,
+      createFranchiseeUser,
       toggleUserStatus,
       updateUserPermissions,
       updateCms,

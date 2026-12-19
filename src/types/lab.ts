@@ -1,4 +1,4 @@
-export type UserRole = 'consumer' | 'admin' | 'developer';
+export type UserRole = 'consumer' | 'franchisee' | 'admin' | 'developer';
 
 export type BookingStatus =
   | 'Booked'
@@ -44,6 +44,7 @@ export interface LabTest {
   turnaroundTime: string;
   mrp: number;
   price: number;
+  franchisePrice?: number;
   available: boolean;
   imageUrl?: string;
   parameters: TestParameter[];
@@ -61,6 +62,7 @@ export interface HealthPackage {
   turnaroundTime: string;
   mrp: number;
   price: number;
+  franchisePrice?: number;
   available: boolean;
   imageUrl?: string;
   highlights: string[];
@@ -168,6 +170,11 @@ export interface Booking {
   collectionFee: number;
   gstAmount: number;
   totalAmount: number;
+  orderType?: 'consumer' | 'franchisee';
+  franchiseeId?: string;
+  franchiseeName?: string;
+  retailTotal?: number;
+  partnerMargin?: number;
   custodyTelemetry?: CustodyTelemetry;
   microKit?: MicroKitTracking;
   report?: LabReport;
@@ -250,6 +257,8 @@ export interface UserAccount {
   email: string;
   phone: string;
   role: UserRole;
+  centerName?: string;
+  centerCode?: string;
   status: 'Active' | 'Suspended';
   passwordHint: string;
   permissions: {

@@ -16,13 +16,16 @@ import { HealthToolsView } from './components/consumer/HealthToolsView';
 import { CartCheckoutDrawer } from './components/consumer/CartCheckoutDrawer';
 import { PrescriptionUploadModal } from './components/consumer/PrescriptionUploadModal';
 import { StaffWorkspaceShell } from './components/workspace/StaffWorkspaceShell';
+import { FranchiseePanelView } from './components/franchisee/FranchiseePanelView';
 import { LabAccessQrModal } from './components/shared/LabAccessQrModal';
+import { FeaturesBrochureModal } from './components/shared/FeaturesBrochureModal';
 import { QrCodeSvg } from './components/shared/QrCodeSvg';
 
 const AppShell: React.FC = () => {
-  const { activeRole, consumerTab, setConsumerTab, cms } = useLabStore();
+  const { activeRole, consumerTab, setConsumerTab, switchRole, cms } = useLabStore();
   const [rxModalOpen, setRxModalOpen] = useState(false);
   const [qrModalOpen, setQrModalOpen] = useState(false);
+  const [brochureModalOpen, setBrochureModalOpen] = useState(false);
 
   const viewKey = activeRole === 'consumer' ? `consumer-${consumerTab}` : `staff-${activeRole}`;
   const portalUrl =
@@ -59,6 +62,8 @@ const AppShell: React.FC = () => {
                 <HealthToolsView onOpenPrescriptionModal={() => setRxModalOpen(true)} />
               )}
             </>
+          ) : activeRole === 'franchisee' ? (
+            <FranchiseePanelView />
           ) : (
             <StaffWorkspaceShell />
           )}
@@ -106,6 +111,12 @@ const AppShell: React.FC = () => {
                 <button type="button" onClick={() => setRxModalOpen(true)} className="hover:text-amber-300 transition-colors cursor-pointer whitespace-nowrap">
                   Upload Prescription
                 </button>
+                <button type="button" onClick={() => setBrochureModalOpen(true)} className="hover:text-amber-300 transition-colors cursor-pointer whitespace-nowrap text-teal-300">
+                  Features Brochure (PDF)
+                </button>
+                <button type="button" onClick={() => switchRole('franchisee', false)} className="hover:text-amber-300 transition-colors cursor-pointer whitespace-nowrap text-emerald-300">
+                  Franchisee Login
+                </button>
               </div>
 
               <button
@@ -127,6 +138,7 @@ const AppShell: React.FC = () => {
       <CartCheckoutDrawer />
       <PrescriptionUploadModal open={rxModalOpen} onClose={() => setRxModalOpen(false)} />
       <LabAccessQrModal open={qrModalOpen} onClose={() => setQrModalOpen(false)} />
+      <FeaturesBrochureModal open={brochureModalOpen} onClose={() => setBrochureModalOpen(false)} />
       <PanelLoginModal />
       <ToastHost />
     </div>

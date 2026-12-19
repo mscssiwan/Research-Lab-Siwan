@@ -33,6 +33,7 @@ export const MyBookingsView: React.FC = () => {
   const visibleBookings = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
     return bookings.filter((b) => {
+      if (b.orderType === 'franchisee') return false;
       if (!q) return true;
       return (
         b.id.toLowerCase().includes(q) ||

@@ -9,6 +9,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { useLabStore } from '../../store/labStore';
+import { getFranchisePrice } from '../../utils/pricing';
 import type { CmsConfig, LabTest, PaymentConfig, TestParameter } from '../../types/lab';
 
 export const DeveloperMasterCatalogTab: React.FC = () => {
@@ -28,6 +29,7 @@ export const DeveloperMasterCatalogTab: React.FC = () => {
       turnaroundTime: 'Same Day (8 hrs)',
       mrp: 800,
       price: 499,
+      franchisePrice: 230,
       available: true,
       parameters: [
         {
@@ -94,7 +96,7 @@ export const DeveloperMasterCatalogTab: React.FC = () => {
                 <th className="py-2.5 px-4 font-semibold">Test Name</th>
                 <th className="py-2.5 px-4 font-semibold">Category / Sample</th>
                 <th className="py-2.5 px-4 font-semibold">Params</th>
-                <th className="py-2.5 px-4 font-semibold text-right">MRP / Price</th>
+                <th className="py-2.5 px-4 font-semibold text-right">MRP / Retail / B2B</th>
                 <th className="py-2.5 px-4 font-semibold text-right">Actions</th>
               </tr>
             </thead>
@@ -109,7 +111,8 @@ export const DeveloperMasterCatalogTab: React.FC = () => {
                   <td className="py-2.5 px-4 font-mono-data">{t.parameters.length}</td>
                   <td className="py-2.5 px-4 font-mono-data text-right">
                     <span className="text-slate-400 line-through mr-1.5">₹{t.mrp}</span>
-                    <strong className="text-slate-900">₹{t.price}</strong>
+                    <strong className="text-slate-900 mr-1.5">₹{t.price}</strong>
+                    <span className="text-emerald-700 font-bold">(B2B ₹{getFranchisePrice(t)})</span>
                   </td>
                   <td className="py-2.5 px-4 text-right space-x-2">
                     <button
@@ -222,7 +225,7 @@ export const DeveloperMasterCatalogTab: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 <div>
                   <label className="block font-semibold text-slate-700 mb-1">MRP (₹)</label>
                   <input
@@ -233,12 +236,23 @@ export const DeveloperMasterCatalogTab: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 mb-1">Discounted Price (₹)</label>
+                  <label className="block font-semibold text-slate-700 mb-1">Retail Price (₹)</label>
                   <input
                     type="number"
                     value={editingTest.price}
                     onChange={(e) => setEditingTest({ ...editingTest, price: Number(e.target.value) })}
                     className="w-full px-3 py-2 border border-slate-300 rounded-lg font-mono-data"
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold text-emerald-800 mb-1">Franchisee B2B (₹)</label>
+                  <input
+                    type="number"
+                    value={editingTest.franchisePrice ?? getFranchisePrice(editingTest)}
+                    onChange={(e) =>
+                      setEditingTest({ ...editingTest, franchisePrice: Number(e.target.value) })
+                    }
+                    className="w-full px-3 py-2 border border-emerald-400 bg-emerald-50/60 rounded-lg font-mono-data font-bold text-emerald-900"
                   />
                 </div>
                 <div>
@@ -369,41 +383,86 @@ export const DeveloperMasterCatalogTab: React.FC = () => {
 };
 
 export const DeveloperUsersTab: React.FC = () => {
-  const { users, createAdminUser, toggleUserStatus, updateUserPermissions } = useLabStore();
+  const { users, createAdminUser, createFranchiseeUser, toggleUserStatus, updateUserPermissions } = useLabStore();
+  const [accountRole, setAccountRole] = useState<'admin' | 'franchisee'>('franchisee');
   const [name, setName] = useState('');
+  const [centerName, setCenterName] = useState('');
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('+91 ');
-  const [passcode, setPasscode] = useState('admin@2026');
+  const [phone, setPhone] = useState('');
+  const [passcode, setPasscode] = useState('partner@2026');
 
   const handleCreate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim()) return;
-    createAdminUser(name.trim(), email.trim(), phone.trim(), passcode.trim());
+    if (accountRole === 'franchisee') {
+      createFranchiseeUser(name.trim(), centerName.trim(), email.trim(), phone.trim(), passcode.trim());
+    } else {
+      createAdminUser(name.trim(), email.trim(), phone.trim(), passcode.trim());
+    }
     setName('');
+    setCenterName('');
     setEmail('');
+    setPhone('');
   };
 
   return (
     <div className="space-y-6">
-      <div className="bg-white border border-slate-200 rounded-xl p-5">
-        <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
-          <UserPlus className="w-4 h-4 text-sky-800" />
-          <span>Create New Lab Admin Account</span>
-        </h3>
-        <form onSubmit={handleCreate} className="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs">
+      <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <UserPlus className="w-4 h-4 text-sky-800" />
+            <span>Create New {accountRole === 'franchisee' ? 'Franchisee Partner' : 'Lab Admin'} Account</span>
+          </h3>
+          <div className="flex items-center gap-1.5 text-xs">
+            <button
+              type="button"
+              onClick={() => {
+                setAccountRole('franchisee');
+                setPasscode('partner@2026');
+              }}
+              className={`px-3 py-1 rounded-lg font-semibold cursor-pointer ${
+                accountRole === 'franchisee' ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700'
+              }`}
+            >
+              Franchisee Partner
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAccountRole('admin');
+                setPasscode('admin@2026');
+              }}
+              className={`px-3 py-1 rounded-lg font-semibold cursor-pointer ${
+                accountRole === 'admin' ? 'bg-sky-800 text-white' : 'bg-slate-100 text-slate-700'
+              }`}
+            >
+              Lab Admin
+            </button>
+          </div>
+        </div>
+        <form onSubmit={handleCreate} className="grid grid-cols-1 sm:grid-cols-6 gap-2.5 text-xs">
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Staff Full Name"
+            placeholder={accountRole === 'franchisee' ? 'Owner Full Name' : 'Staff Full Name'}
             className="px-3 py-2 border border-slate-300 rounded-lg"
             required
           />
+          {accountRole === 'franchisee' && (
+            <input
+              type="text"
+              value={centerName}
+              onChange={(e) => setCenterName(e.target.value)}
+              placeholder="Collection Centre Name"
+              className="px-3 py-2 border border-slate-300 rounded-lg"
+            />
+          )}
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="researchlabdiagnosticcentre@gmail.com"
+            placeholder="email@example.com"
             className="px-3 py-2 border border-slate-300 rounded-lg"
             required
           />
@@ -411,7 +470,7 @@ export const DeveloperUsersTab: React.FC = () => {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98XXXXXXXX"
+            placeholder="Mobile Number"
             className="px-3 py-2 border border-slate-300 rounded-lg font-mono-data"
           />
           <input
@@ -423,9 +482,13 @@ export const DeveloperUsersTab: React.FC = () => {
           />
           <button
             type="submit"
-            className="px-4 py-2 bg-sky-800 hover:bg-sky-900 text-white font-semibold rounded-lg cursor-pointer"
+            className={`px-4 py-2 text-white font-semibold rounded-lg cursor-pointer ${
+              accountRole === 'franchisee'
+                ? 'bg-emerald-700 hover:bg-emerald-800'
+                : 'bg-sky-800 hover:bg-sky-900'
+            }`}
           >
-            Create Admin
+            {accountRole === 'franchisee' ? 'Create Partner' : 'Create Admin'}
           </button>
         </form>
       </div>
@@ -442,7 +505,18 @@ export const DeveloperUsersTab: React.FC = () => {
               <div>
                 <p className="font-bold text-slate-900">
                   {u.name}{' '}
-                  <span className="font-mono-data text-sky-800 uppercase ml-1">[{u.role}]</span>
+                  <span
+                    className={`font-mono-data uppercase ml-1 ${
+                      u.role === 'franchisee' ? 'text-emerald-700' : 'text-sky-800'
+                    }`}
+                  >
+                    [{u.role}]
+                  </span>
+                  {u.centerName && (
+                    <span className="ml-2 text-slate-600 font-medium">
+                      · {u.centerName} ({u.centerCode})
+                    </span>
+                  )}
                 </p>
                 <div className="text-slate-500 font-mono-data mt-1 space-y-0.5">
                   <p>Mobile: {u.phone}</p>
