@@ -240,7 +240,12 @@ interface LabContextValue {
     centerName: string,
     email: string,
     phone: string,
-    passwordHint: string
+    passwordHint: string,
+    centerCode?: string
+  ) => void;
+  updateFranchiseeCredentials: (
+    userId: string,
+    updates: { name: string; centerName: string; email: string; phone: string; passwordHint: string }
   ) => void;
   toggleUserStatus: (userId: string) => void;
   updateUserPermissions: (userId: string, permissions: UserAccount['permissions']) => void;
@@ -367,7 +372,9 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const matched = state.users.find(
       (u) =>
         u.role === role &&
-        (u.email.toLowerCase() === normalized || u.phone.replace(/\s+/g, '') === normalized.replace(/\s+/g, ''))
+        (u.email.toLowerCase() === normalized ||
+          (u.centerCode && u.centerCode.toLowerCase() === normalized) ||
+          u.phone.replace(/\s+/g, '') === normalized.replace(/\s+/g, ''))
     );
 
     if (!matched) {
@@ -1029,19 +1036,33 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     centerName: string,
     email: string,
     phone: string,
-    passwordHint: string
+    passwordHint: string,
+    customCenterCode?: string
   ) => {
-    const centerCode = `FR-SWN-${Math.floor(100 + Math.random() * 899)}`;
+    const trimmedEmail = email.trim();
+    const normalized = trimmedEmail.toLowerCase();
+    const duplicate = state.users.some(
+      (u) => u.role === 'franchisee' && u.email.toLowerCase() === normalized
+    );
+    if (duplicate) {
+      pushToast({
+        type: 'error',
+        title: 'User ID already exists',
+        description: `A franchisee with "${trimmedEmail}" already exists.`,
+      });
+      return;
+    }
+    const centerCode = customCenterCode?.trim().toUpperCase() || `FR-SWN-${Math.floor(100 + Math.random() * 899)}`;
     const newPartner: UserAccount = {
       id: `user-franchisee-${Date.now()}`,
       name: name.trim(),
       centerName: centerName.trim() || `${name.trim()} Collection Centre`,
       centerCode,
-      email: email.trim(),
+      email: trimmedEmail,
       phone: phone.trim(),
       role: 'franchisee',
       status: 'Active',
-      passwordHint: passwordHint || 'partner@2026',
+      passwordHint: passwordHint.trim() || 'partner@2026',
       permissions: { manageBookings: false, uploadReports: false, toggleCatalog: false, manageCoupons: false },
       createdAt: new Date().toISOString(),
     };
@@ -1053,14 +1074,80 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentUser,
         activeRole,
         'FRANCHISEE_CREATED',
-        email,
+        trimmedEmail,
         `Created Franchisee Partner (${centerCode}) for ${newPartner.centerName}`
       ),
     }));
     pushToast({
       type: 'success',
       title: `Created Franchisee: ${newPartner.centerName}`,
-      description: `Partner Code: ${centerCode}`,
+      description: `User ID: ${trimmedEmail} · Code: ${centerCode}`,
+    });
+  };
+
+  const updateFranchiseeCredentials = (
+    userId: string,
+    updates: { name: string; centerName: string; email: string; phone: string; passwordHint: string }
+  ) => {
+    const trimmedEmail = updates.email.trim();
+    const normalized = trimmedEmail.toLowerCase();
+    const duplicate = state.users.some(
+      (u) => u.id !== userId && u.role === 'franchisee' && u.email.toLowerCase() === normalized
+    );
+    if (duplicate) {
+      pushToast({
+        type: 'error',
+        title: 'User ID already taken',
+        description: `Another franchisee is already using "${trimmedEmail}".`,
+      });
+      return;
+    }
+    setState((prev) => {
+      const target = prev.users.find((u) => u.id === userId);
+      const updatedUsers = prev.users.map((u) =>
+        u.id === userId
+          ? {
+              ...u,
+              name: updates.name.trim() || u.name,
+              centerName: updates.centerName.trim() || u.centerName,
+              email: trimmedEmail || u.email,
+              phone: updates.phone.trim() || u.phone,
+              passwordHint: updates.passwordHint.trim() || u.passwordHint,
+            }
+          : u
+      );
+      return {
+        ...prev,
+        users: updatedUsers,
+        auditLogs: appendLog(
+          prev.auditLogs,
+          currentUser,
+          activeRole,
+          'FRANCHISEE_CREDENTIALS_UPDATED',
+          target?.centerCode ?? userId,
+          `Admin updated credentials for ${updates.centerName.trim() || target?.centerName || userId}`
+        ),
+      };
+    });
+    // Keep currently signed-in franchisee session in sync if active
+    setLoggedInUserByRole((prev) => {
+      if (prev.franchisee?.id !== userId) return prev;
+      return {
+        ...prev,
+        franchisee: {
+          ...prev.franchisee,
+          name: updates.name.trim() || prev.franchisee.name,
+          centerName: updates.centerName.trim() || prev.franchisee.centerName,
+          email: trimmedEmail || prev.franchisee.email,
+          phone: updates.phone.trim() || prev.franchisee.phone,
+          passwordHint: updates.passwordHint.trim() || prev.franchisee.passwordHint,
+        },
+      };
+    });
+    pushToast({
+      type: 'success',
+      title: 'Franchisee Credentials Updated',
+      description: `User ID: ${trimmedEmail}`,
     });
   };
 
@@ -1166,6 +1253,7 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       toggleCoupon,
       createAdminUser,
       createFranchiseeUser,
+      updateFranchiseeCredentials,
       toggleUserStatus,
       updateUserPermissions,
       updateCms,

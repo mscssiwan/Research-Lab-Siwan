@@ -17,6 +17,7 @@ import {
   ArrowLeft,
   IndianRupee,
   FileText,
+  Building2,
 } from 'lucide-react';
 import { useLabStore } from '../../store/labStore';
 import { FeaturesBrochureModal } from '../shared/FeaturesBrochureModal';
@@ -27,6 +28,7 @@ import {
   AdminReportsUploadTab,
 } from '../admin/AdminOperationsTabs';
 import { AdminCatalogManagerTab } from '../admin/AdminCatalogManagerTab';
+import { AdminFranchiseesTab } from '../admin/AdminFranchiseesTab';
 import { AdminFinanceTab, buildFinanceRows } from '../admin/AdminFinanceTab';
 import {
   DeveloperAnalyticsAndLogsTab,
@@ -44,6 +46,10 @@ export const StaffWorkspaceShell: React.FC = () => {
   const dueCount = React.useMemo(
     () => buildFinanceRows(bookings).filter((r) => r.dueAmount > 0).length,
     [bookings]
+  );
+  const franchiseeCount = React.useMemo(
+    () => users.filter((u) => u.role === 'franchisee').length,
+    [users]
   );
 
   const sampleStaff = users.find((u) => u.role === activeRole && u.status === 'Active');
@@ -185,6 +191,12 @@ export const StaffWorkspaceShell: React.FC = () => {
     { id: 'prescriptions', label: 'Prescription Requests', icon: <FileUp className="w-4 h-4" /> },
     { id: 'reports', label: 'Report Entry & Upload', icon: <FileSpreadsheet className="w-4 h-4" /> },
     { id: 'availability', label: 'Products & Coupons', icon: <Tags className="w-4 h-4" /> },
+    {
+      id: 'franchisees',
+      label: 'Franchisees & Sales',
+      icon: <Building2 className="w-4 h-4" />,
+      badge: franchiseeCount > 0 ? franchiseeCount : undefined,
+    },
     ...(isDeveloper
       ? [
           { id: 'master-crud', label: 'Master Tests & Packages', icon: <Database className="w-4 h-4" />, devOnly: true },
@@ -324,6 +336,7 @@ export const StaffWorkspaceShell: React.FC = () => {
           {activeTab === 'prescriptions' && <AdminPrescriptionsTab />}
           {activeTab === 'reports' && <AdminReportsUploadTab />}
           {activeTab === 'availability' && <AdminCatalogManagerTab />}
+          {activeTab === 'franchisees' && <AdminFranchiseesTab />}
           {isDeveloper && activeTab === 'master-crud' && <DeveloperMasterCatalogTab />}
           {isDeveloper && activeTab === 'users' && <DeveloperUsersTab />}
           {isDeveloper && activeTab === 'cms-payment' && <DeveloperCmsAndPaymentTab />}

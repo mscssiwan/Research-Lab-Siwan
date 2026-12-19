@@ -234,13 +234,13 @@ export const FranchiseePanelView: React.FC = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Registered Email or Mobile Number
+                User ID, Email or Mobile Number
               </label>
               <input
                 type="text"
                 value={loginIdentifier}
                 onChange={(e) => setLoginIdentifier(e.target.value)}
-                placeholder="franchisee@researchlab.in or 9876500112"
+                placeholder="e.g. franchisee@researchlab.in or FR-SWN-001"
                 className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 required
               />
@@ -492,7 +492,10 @@ export const FranchiseePanelView: React.FC = () => {
           <div className="space-y-0.5">
             <p className="font-bold text-white truncate">{currentUser.name}</p>
             <p className="font-mono-data text-slate-400 truncate">Mobile: {currentUser.phone}</p>
-            <p className="text-slate-400 truncate">Mail: {currentUser.email}</p>
+            <p className="text-slate-400 truncate">User ID: {currentUser.email}</p>
+            <p className="text-[10px] text-amber-300/80 pt-1">
+              ID & Password are managed by Lab Admin
+            </p>
           </div>
           <div className="flex items-center justify-between pt-1">
             <button
